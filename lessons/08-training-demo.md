@@ -2,7 +2,11 @@
 
 This demo trains a count-based language model on Khmer sentences and prints its predictions. Run it from the KhmerMind repository root with Python 3.11 or newer. It uses the standard library.
 
-## Run the comparison
+## Run the comparison on GitHub
+
+Open the [Khmer training demo workflow](https://github.com/unbu-man/KhmerMind-Khmer-Language-Intelligence-Engine/actions/workflows/khmer-training-demo.yml), choose **Run workflow**, and leave the branch on `main`. Set the orders, smoothing, prompt, and generation length. Open the completed run and read its **Summary**. The same output appears in the **Train and compare predictions** step log.
+
+## Command-line equivalent
 
 ```bash
 python3 -m khmer_learning.train_demo --compare 1 2 3 4 --prompt 'ហាង ត្រូវ'

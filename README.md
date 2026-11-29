@@ -4,13 +4,9 @@ Khmer question answering for a versioned business glossary, with a from-scratch 
 
 **Review the project** · [Demo examples and findings](reports/README.md) · [Full benchmark tables](reports/results.md) · [Tokenization math](lessons/07-tokenization-math.md) · [Tokenizer retention study](reports/tokenizer-retention.md) · [Learning path](START_HERE.md)
 
-## Train a tiny Khmer language model
+## Run the training demo on GitHub
 
-```bash
-python3 -m khmer_learning.train_demo --compare 1 2 3 4 --prompt 'ហាង ត្រូវ'
-```
-
-Change the context order or smoothing and compare predictions, generated text, and held-out perplexity. [Hands-on training lesson](lessons/08-training-demo.md)
+Open the [Khmer training demo workflow](https://github.com/unbu-man/KhmerMind-Khmer-Language-Intelligence-Engine/actions/workflows/khmer-training-demo.yml) and choose **Run workflow**. Enter orders such as `2 3 4`, a smoothing value such as `0.1`, and a Khmer prompt with spaces between tokens. Open the completed run to see its **Summary** with predictions, generated text, and perplexity. Try the validation split while changing settings. [Hands-on training lesson](lessons/08-training-demo.md)
 
 ## Run the demo
 

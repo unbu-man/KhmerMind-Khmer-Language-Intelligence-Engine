@@ -1,0 +1,93 @@
+name: Khmer training demo
+
+on:
+  workflow_dispatch:
+    inputs:
+      orders:
+        description: N-gram orders separated by spaces
+        type: string
+        default: '1 2 3 4'
+        required: true
+      alpha:
+        description: Positive additive smoothing
+        type: string
+        default: '0.1'
+        required: true
+      prompt:
+        description: Khmer prompt with spaces between tokens
+        type: string
+        default: 'ហាង ត្រូវ'
+      steps:
+        description: Maximum number of new tokens
+        type: number
+        default: 6
+        required: true
+      split:
+        description: Evaluation split
+        type: choice
+        options:
+          - validation
+          - test
+        default: validation
+        required: true
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/khmer-training-demo.yml'
+      - 'khmer_learning/train_demo.py'
+      - 'khmer_learning/tokenization.py'
+      - 'data/training_demo_khmer.jsonl'
+      - 'tests/test_train_demo.py'
+
+permissions:
+  contents: read
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test the training demo
+        run: python -m unittest discover -s tests -p test_train_demo.py -v
+      - name: Train and compare predictions
+        shell: bash
+        env:
+          DEMO_ORDERS: ${{ inputs.orders }}
+          DEMO_ALPHA: ${{ inputs.alpha }}
+          DEMO_PROMPT: ${{ inputs.prompt }}
+          DEMO_STEPS: ${{ inputs.steps }}
+          DEMO_SPLIT: ${{ inputs.split }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            DEMO_ORDERS='1 2 3 4'
+            DEMO_ALPHA='0.1'
+            DEMO_PROMPT='ហាង ត្រូវ'
+            DEMO_STEPS='6'
+            DEMO_SPLIT='validation'
+          fi
+          read -r -a orders <<< "$DEMO_ORDERS"
+          if (( ${#orders[@]} == 0 )); then
+            echo "Enter at least one n-gram order."
+            exit 1
+          fi
+          for order in "${orders[@]}"; do
+            if [[ ! "$order" =~ ^[1-9][0-9]*$ ]]; then
+              echo "Enter positive whole numbers separated by spaces."
+              exit 1
+            fi
+          done
+
+          {
+            printf '## Khmer next-token predictions\n\n'
+            printf '~~~~text\n'
+            python -m khmer_learning.train_demo --compare "${orders[@]}" \
+              --alpha="$DEMO_ALPHA" --prompt="$DEMO_PROMPT" \
+              --steps="$DEMO_STEPS" --split="$DEMO_SPLIT"
+            printf '~~~~\n'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
