@@ -31,16 +31,18 @@ h1 { font-size: clamp(34px, 5.5vw, 58px); line-height: 1.05; letter-spacing: -.0
 h2 { font-size: 23px; letter-spacing: -.025em; }
 h3 { font-size: 15px; font-weight: 700; }
 .metadata { color: var(--quiet); font-size: 13px; }
-.settings { display: grid; grid-template-columns: 1.15fr .8fr 1fr; gap: 9px; }
-.advanced { margin-top: 10px; }
-.advanced summary { font-size: 14px; font-weight: 650; cursor: pointer; color: var(--navy); }
-.advanced .settings { margin-top: 8px; }
+.training-settings { min-width: 0; padding: 0; margin: 0; border: 0; }
+.training-settings legend { padding: 0; margin-bottom: 8px; color: var(--navy); font-size: 14px; font-weight: 700; }
+.settings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 10px 9px; }
+.field-error { color: #863820; font-size: 13px; }
+.field-error:not(:empty) { margin-top: 7px; }
+.settings input[aria-invalid="true"] { border-color: #863820; }
 .sampling { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 0 0 12px; }
 .sampling input { width: 100%; margin-top: 4px; }
 label { display: block; font-size: 14px; font-weight: 650; }
-select, input, textarea, button { font: inherit; }
-select, input, textarea { min-width: 0; border: 1px solid #afbdc9; border-radius: 8px; background: #fbfcfe; color: var(--ink); padding: 7px 10px; }
-.settings input, .settings select, textarea { width: 100%; margin-top: 5px; }
+input, textarea, button { font: inherit; }
+input, textarea { min-width: 0; border: 1px solid #afbdc9; border-radius: 8px; background: #fbfcfe; color: var(--ink); padding: 7px 10px; }
+.settings input, textarea { width: 100%; margin-top: 5px; }
 button { border: 1px solid #b9c6d3; border-radius: 8px; background: white; color: var(--ink); cursor: pointer; padding: 8px 12px; font-size: 14px; }
 button.primary { color: white; background: var(--navy); border-color: var(--navy); font-weight: 680; }
 button:disabled { opacity: .48; cursor: default; }
@@ -75,6 +77,7 @@ footer { color: var(--quiet); font-size: 13px; padding: 14px 0 22px; }
   .intro { align-items: flex-start; flex-direction: column; gap: 12px; padding-top: 22px; }
 }
 @media (max-width: 410px) {
+  .settings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .character-chart { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   footer { align-items: flex-start; flex-direction: column; gap: 4px; }
 }

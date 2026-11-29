@@ -35,41 +35,21 @@
         </div>
       </div>
       <form id="controls">
-        <div class="settings">
-          <label>Context length
-            <select id="context">
-              <option value="8">8 chars</option>
-              <option value="16" selected>16 chars</option>
-              <option value="24">24 chars</option>
-              <option value="32">32 chars</option>
-              <option value="48">48 chars</option>
-              <option value="64">64 chars</option>
-            </select>
-          </label>
-          <label>Epochs <input id="epochs" type="number" min="1" max="60" step="1" value="20" required></label>
-          <label>Learning rate <input id="rate" type="number" min="0.0005" max="0.03" step="0.0005" value="0.008" required></label>
-        </div>
-        <details class="advanced">
-          <summary>Architecture and optimizer</summary>
+        <fieldset class="training-settings">
+          <legend>Training settings</legend>
           <div class="settings">
-            <label>Layers
-              <select id="layers"><option selected>1</option><option>2</option><option>3</option></select>
-            </label>
-            <label>Embedding width
-              <select id="width"><option>8</option><option selected>16</option><option>24</option><option>32</option></select>
-            </label>
-            <label>Attention heads
-              <select id="heads"><option>1</option><option selected>2</option><option>4</option><option>8</option></select>
-            </label>
-            <label>Feed-forward width
-              <select id="hidden"><option>12</option><option selected>24</option><option>32</option><option>48</option><option>64</option></select>
-            </label>
-            <label>Batch size
-              <select id="batch"><option selected>1</option><option>2</option><option>4</option><option>8</option></select>
-            </label>
+            <label>Context length (chars) <input id="context" type="number" min="2" max="64" step="1" value="16" required></label>
+            <label>Epochs <input id="epochs" type="number" min="1" max="60" step="1" value="20" required></label>
+            <label>Learning rate <input id="rate" type="number" min="0.0005" max="0.03" step="any" value="0.008" required></label>
+            <label>Layers <input id="layers" type="number" min="1" max="3" step="1" value="1" required></label>
+            <label>Embedding width <input id="width" type="number" min="8" max="32" step="1" value="16" required></label>
+            <label>Attention heads <input id="heads" type="number" min="1" max="8" step="1" value="2" aria-describedby="architecture-error" required></label>
+            <label>Feed-forward width <input id="hidden" type="number" min="4" max="64" step="1" value="24" required></label>
+            <label>Batch size <input id="batch" type="number" min="1" max="8" step="1" value="1" required></label>
             <label>Training seed <input id="seed" type="number" min="0" max="4294967295" step="1" value="19" required></label>
           </div>
-        </details>
+          <p id="architecture-error" class="field-error" aria-live="polite"></p>
+        </fieldset>
         <div class="buttons">
           <button id="start" class="primary" type="submit" disabled>Start training</button>
           <button id="stop" type="button" disabled>Stop</button>

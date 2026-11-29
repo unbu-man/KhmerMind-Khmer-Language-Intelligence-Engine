@@ -23,6 +23,19 @@ function setControls() {
   for (const id of trainingFields) element(id).disabled = busy;
 }
 
+function validateHeads() {
+  const width = element("width").valueAsNumber;
+  const heads = element("heads");
+  const count = heads.valueAsNumber;
+  const incompatible = Number.isInteger(width) && Number.isInteger(count) && count > 0
+    && width % count !== 0;
+  const message = incompatible ? "Embedding width must be divisible by the number of attention heads." : "";
+  heads.setCustomValidity(message);
+  if (incompatible) heads.setAttribute("aria-invalid", "true");
+  else heads.removeAttribute("aria-invalid");
+  element("architecture-error").textContent = message;
+}
+
 function showModelInfo() {
   if (!counts || !modelInfo) return;
   element("model-info").textContent =
@@ -163,6 +176,7 @@ function load() {
       element("rate").value = data.rate;
       const defaults = { layers: 1, width: 16, heads: 2, hidden: 24, batch: 1, seed: 19 };
       for (const [id, value] of Object.entries(defaults)) element(id).value = value;
+      validateHeads();
       targetEpochs = data.history.at(-1).epoch;
       element("epochs").value = targetEpochs;
       history.splice(0, history.length, ...data.history);
@@ -179,6 +193,8 @@ function load() {
 element("controls").addEventListener("submit", event => {
   event.preventDefault();
   if (!ready || busy) return;
+  validateHeads();
+  if (!event.currentTarget.reportValidity()) return;
   targetEpochs = Number(element("epochs").value);
   history.length = 0;
   busy = true;
@@ -194,6 +210,7 @@ element("controls").addEventListener("submit", event => {
     )),
   });
 });
+for (const field of ["width", "heads"]) element(field).addEventListener("input", validateHeads);
 element("stop").addEventListener("click", () => worker.postMessage({ type: "stop" }));
 element("sample").addEventListener("click", () => {
   busy = true;
