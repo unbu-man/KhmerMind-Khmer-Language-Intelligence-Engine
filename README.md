@@ -4,6 +4,14 @@ Khmer question answering for a versioned business glossary, with a from-scratch 
 
 **Review the project** · [Demo examples and findings](reports/README.md) · [Full benchmark tables](reports/results.md) · [Tokenization math](lessons/07-tokenization-math.md) · [Tokenizer retention study](reports/tokenizer-retention.md) · [Learning path](START_HERE.md)
 
+## Train a tiny Khmer language model
+
+```bash
+python3 -m khmer_learning.train_demo --compare 1 2 3 4 --prompt 'ហាង ត្រូវ'
+```
+
+Change the context order or smoothing and compare predictions, generated text, and held-out perplexity. [Hands-on training lesson](lessons/08-training-demo.md)
+
 ## Run the demo
 
 Use Python 3.11 or newer. Clone this repository and run these commands from the checkout root. Validation, search, and the local web interface use the Python standard library.
