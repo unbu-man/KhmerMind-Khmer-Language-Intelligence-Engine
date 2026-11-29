@@ -80,3 +80,6 @@ Use the [research protocol](research/protocol.md) after Lesson 06 to design your
 4. Complete the exit exercise before starting tokenization. Save your notes and calculations in Git so you can see how your understanding develops.
 
 For the first implementation you will need Python and Git. NumPy becomes useful once you reach the model math. A notebook or paper is enough for the first lessons.
+
+## demo link
+https://unbu-man.github.io/KhmerMind-Khmer-Language-Intelligence-Engine/
