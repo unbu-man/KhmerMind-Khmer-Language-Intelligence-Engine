@@ -10,11 +10,12 @@ import numpy as np
 
 from .config import Config
 from .data import Dataset, Question
+from .features import FeatureEncoder
 from .metrics import Prediction, score
 from .model import Classifier, fit
 from .replay import Reservoir, balanced_memory
 from .retrieval import RetrievalIndex
-from .text import hashed_features, ngrams
+from .text import NGRAM_WIDTHS
 
 NEURAL_METHODS = ("frozen", "sequential", "uniform_replay", "fact_balanced_replay", "full_history")
 
@@ -48,11 +49,13 @@ def _retrieval_run(dataset: Dataset, config: Config, evaluations: dict) -> dict:
     return {"method": "retrieval", "seed": None, "sessions": rows}
 
 
-def _transform(questions: list[Question], dimensions: int) -> np.ndarray:
-    return np.asarray([hashed_features(question.text, dimensions) for question in questions])
+def _transform(questions: list[Question], encoder: FeatureEncoder) -> np.ndarray:
+    return np.asarray([encoder.vector(question.text) for question in questions])
 
 
-def _neural_runs(dataset: Dataset, config: Config, evaluations: dict, hidden: int) -> list[dict]:
+def _neural_runs(
+    dataset: Dataset, config: Config, evaluations: dict, hidden: int, encoder: FeatureEncoder,
+) -> list[dict]:
     sessions = dataset.sessions
     fact_ids = sorted(dataset.facts, key=lambda fact_id: (dataset.facts[fact_id].session, fact_id))
     label_by_fact = {fact_id: label for label, fact_id in enumerate(fact_ids)}
@@ -61,7 +64,7 @@ def _neural_runs(dataset: Dataset, config: Config, evaluations: dict, hidden: in
         for session in sessions
     }
     training = [question for session in sessions for question in dataset.training(session)]
-    features = _transform(training, config.dimensions)
+    features = _transform(training, encoder)
     labels = np.asarray([label_by_fact[question.fact_id] for question in training])
     indices = {
         session: [index for index, question in enumerate(training)
@@ -69,12 +72,12 @@ def _neural_runs(dataset: Dataset, config: Config, evaluations: dict, hidden: in
         for session in sessions
     }
     evaluation_features = {
-        session: _transform(questions, config.dimensions)
+        session: _transform(questions, encoder)
         for session, questions in evaluations.items()
     }
     evaluation_has_grams = {
-        session: [bool(ngrams(question.text)) for question in questions]
-        for session, questions in evaluations.items()
+        session: vectors.any(axis=1)
+        for session, vectors in evaluation_features.items()
     }
     question_bytes = [
         len(json.dumps(asdict(question), ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
@@ -157,12 +160,15 @@ def _neural_runs(dataset: Dataset, config: Config, evaluations: dict, hidden: in
 
 def run_benchmark(
     dataset: Dataset, config: Config, split: str, model: str, data_path: Path,
-    release_order: tuple[int, ...],
+    release_order: tuple[int, ...], feature_mode: str | None = None,
 ) -> dict:
     evaluations = {session: dataset.evaluation(split, session) for session in dataset.sessions}
+    initial_training = dataset.training(dataset.sessions[0])
+    encoder = FeatureEncoder.fit(feature_mode or "char", config.dimensions, initial_training)
     runs = [_retrieval_run(dataset, config, evaluations)]
-    runs.extend(_neural_runs(dataset, config, evaluations, config.hidden_units if model == "ffn" else 0))
-    return {
+    hidden = config.hidden_units if model == "ffn" else 0
+    runs.extend(_neural_runs(dataset, config, evaluations, hidden, encoder))
+    result = {
         "evaluation_split": split,
         "model": model,
         "release_order": list(release_order),
@@ -176,3 +182,15 @@ def run_benchmark(
         },
         "runs": runs,
     }
+    if feature_mode is not None:
+        final_known = [row for row in evaluations[dataset.sessions[-1]] if row.fact_id is not None]
+        result["features"] = {
+            "mode": encoder.mode,
+            "ngram_widths": list(NGRAM_WIDTHS),
+            "training_question_ids": [row.question_id for row in initial_training]
+            if encoder.tokenizer else [],
+            "bpe_merges": encoder.tokenizer.merges if encoder.tokenizer else (),
+            "final_known_sequences": len(final_known),
+            "final_known_sequence_units": sum(encoder.sequence_length(row.text) for row in final_known),
+        }
+    return result

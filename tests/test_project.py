@@ -103,6 +103,22 @@ class KhmerMindTests(unittest.TestCase):
         self.assertEqual(with_replay["sessions"][1]["rehearsal_draws"],
                          settings.steps * settings.replay_samples)
 
+    def test_bpe_vocabulary_uses_only_the_first_reordered_training_release(self):
+        order = (3, 1, 2)
+        dataset = self.dataset.reordered(order)
+        settings = replace(self.config, steps=1, seeds=(7,))
+        original = run_benchmark(dataset, settings, "test", "linear", ROOT / "data", order, "bpe")
+        first_ids = {row.question_id for row in dataset.training(1)}
+        changed = replace(dataset, questions=tuple(
+            row if row.question_id in first_ids else replace(row, text="abcxyz" * 40)
+            for row in dataset.questions
+        ))
+        modified = run_benchmark(changed, settings, "test", "linear", ROOT / "data", order, "bpe")
+        feature_info = original["features"]
+        self.assertEqual(set(feature_info["training_question_ids"]), first_ids)
+        self.assertEqual(len(feature_info["bpe_merges"]), 128)
+        self.assertEqual(feature_info["bpe_merges"], modified["features"]["bpe_merges"])
+
     def test_browser_endpoints_share_release_behavior(self):
         glossary = Glossary(self.dataset, self.config)
         with ThreadingHTTPServer(("127.0.0.1", 0), handler_for(glossary)) as server:

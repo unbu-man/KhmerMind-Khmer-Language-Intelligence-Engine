@@ -5,6 +5,7 @@ from pathlib import Path
 
 from .config import Config
 from .data import load_dataset
+from .features import FEATURE_MODES
 from .glossary import Glossary
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,6 +35,8 @@ def make_parser() -> argparse.ArgumentParser:
 
     benchmark = commands.add_parser("benchmark", help="Run matched-budget learning comparisons")
     benchmark.add_argument("--model", choices=("linear", "ffn"), default="linear")
+    benchmark.add_argument("--features", choices=FEATURE_MODES,
+                           help="Compare code points, raw bytes, or a first-release byte BPE")
     benchmark.add_argument("--split", choices=("validation", "test"), default="validation")
     benchmark.add_argument("--order", type=int, nargs="+", metavar="SESSION")
     benchmark.add_argument("--output", type=Path, required=True, help="Save metrics and predictions as JSON")
@@ -64,7 +67,7 @@ def main() -> None:
 
             order = tuple(args.order) if args.order else dataset.sessions
             result = run_benchmark(dataset.reordered(order), config, args.split, args.model,
-                                   args.data, order)
+                                   args.data, order, args.features)
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n",
                                    encoding="utf-8")
