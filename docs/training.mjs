@@ -4,7 +4,7 @@ const promptField = element("prompt");
 const canvas = element("loss-chart");
 const history = [];
 const trainingFields = ["context", "epochs", "rate", "layers", "width", "heads", "hidden", "batch", "seed"];
-let targetEpochs = 20;
+let targetEpochs = element("epochs").valueAsNumber;
 let counts;
 let modelInfo;
 let ready = false;
