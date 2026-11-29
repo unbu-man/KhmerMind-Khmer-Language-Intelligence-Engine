@@ -82,3 +82,11 @@ footer { color: var(--quiet); font-size: 13px; padding: 14px 0 22px; }
   footer { align-items: flex-start; flex-direction: column; gap: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .bar-fill { transition: none; } }
+
+.training-math { border-top: 1px solid var(--rule); margin-top: 14px; padding-top: 12px; font-size: 14px; }
+.training-math summary { font-weight: 700; color: var(--navy); cursor: pointer; }
+.training-math p { margin-top: 9px; }
+.training-math dl { margin: 10px 0; }
+.training-math dt { font-weight: 650; margin-top: 10px; }
+.training-math dd { margin: 2px 0 0; color: var(--quiet); }
+.training-math code { color: var(--ink); overflow-wrap: anywhere; }

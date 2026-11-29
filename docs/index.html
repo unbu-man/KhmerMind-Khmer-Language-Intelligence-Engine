@@ -67,6 +67,28 @@
         <div><span class="key validation"></span><span>Validation loss</span><strong id="val-loss">—</strong></div>
         <div><span>Epoch</span><strong id="epoch">—</strong></div>
       </div>
+      <details class="training-math">
+        <summary>Training formulas</summary>
+        <p>The chart reports average next-character cross-entropy in nats, measured separately on the training and validation sentences.</p>
+        <dl>
+          <dt>1. Causal attention</dt>
+          <dd><code>A = softmax(QKᵀ / √dₕ + M), &nbsp; output = AV</code><br>
+            The mask <var>M</var> gives future positions zero attention. Head width is embedding width divided by heads: <code>dₕ = 16 / 2 = 8</code> at the defaults.</dd>
+          <dt>2. Next-character probability</dt>
+          <dd><code>pᵢ = exp(zᵢ / T) / Σⱼ exp(zⱼ / T)</code><br>
+            The prediction bars use your selected temperature <var>T</var>. The loss chart uses <var>T</var> = 1.</dd>
+          <dt>3. Cross-entropy loss</dt>
+          <dd><code>Loss = −(1/N) Σₜ ln pₜ(yₜ)</code><br>
+            <var>yₜ</var> is the observed next character and <var>N</var> is the number of prediction targets, including sentence endings. If the model gives the correct character probability 0.25, that target contributes <code>−ln(0.25) ≈ 1.386</code> nats.</dd>
+          <dt>4. Adam weight update</dt>
+          <dd><code>θ ← θ − η · m̂ / (√v̂ + 10⁻⁸)</code><br>
+            <var>η</var> is the learning rate (0.004 by default). The moving averages <var>m̂</var> and <var>v̂</var> track the clipped gradient and its square, with bias correction.</dd>
+          <dt>5. Parameter count</dt>
+          <dd><code>P = 2Vd + Cd + L(4d² + 2df)</code><br>
+            With vocabulary <var>V</var> = 49, width <var>d</var> = 16, context <var>C</var> = 16, layers <var>L</var> = 1, and feed-forward width <var>f</var> = 24, the demo has <strong>3,616 trainable parameters</strong>.</dd>
+        </dl>
+        <p><strong>Read the curve.</strong> The saved epoch-22 sample has training loss <strong>0.823</strong> and validation loss <strong>1.479</strong>. That validation loss is equivalent to character-level perplexity <code>exp(1.479) ≈ 4.39</code>. In the 60-epoch run at the same settings, training loss reached 0.285 while validation loss rose to 2.164, illustrating overfitting.</p>
+      </details>
     </section>
 
     <section class="panel" aria-labelledby="probe-title">

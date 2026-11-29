@@ -8,7 +8,7 @@ Khmer question answering for a versioned business glossary, with a from-scratch 
 
 The [live browser training lab](https://unbu-man.github.io/KhmerMind-Khmer-Language-Intelligence-Engine/) runs a tiny character-level Transformer with live loss and next-character predictions. Type values directly in **Training settings** for context length, epochs, learning rate, layers, embedding width, attention heads, feed-forward width, batch size, and seed. The embedding width must be divisible by the number of attention heads. Change temperature and generation length while trying a prompt. Start a fresh run, stop after the current epoch, or load the included trained checkpoint. The demo uses the synthetic Khmer corpus bundled alongside the page.
 
-The browser lab targets GitHub Pages using the `main` branch and `/docs` folder. Its learner and charts run inside the browser.
+The browser lab targets GitHub Pages using the `main` branch and `/docs` folder. Its learner and charts run inside the browser. Open **Training formulas** below the loss chart for the attention, probability, loss, optimizer, and parameter-count equations.
 
 ## Run the training demo on GitHub
 
