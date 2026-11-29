@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Train a small Khmer next-character model in your browser.">
+  <title>KhmerMind · Training lab</title>
+  <link rel="stylesheet" href="./training.css">
+  <script type="module" src="./training.mjs"></script>
+</head>
+<body>
+<main class="shell">
+  <header class="masthead">
+    <div class="identity">
+      <span class="monogram" lang="km" aria-hidden="true">ក</span>
+      <span>KhmerMind</span>
+    </div>
+    <a href="https://github.com/unbu-man/KhmerMind-Khmer-Language-Intelligence-Engine">View source on GitHub</a>
+  </header>
+
+  <section class="intro" aria-labelledby="title">
+    <div>
+      <h1 id="title">Khmer training lab</h1>
+      <p>Train a tiny Transformer in this tab and watch it learn to predict the next Khmer character.</p>
+    </div>
+    <p id="status" class="status" role="status">Loading corpus…</p>
+  </section>
+
+  <div class="workspace">
+    <section class="panel" aria-labelledby="training-title">
+      <div class="panel-heading">
+        <div>
+          <h2 id="training-title">Training</h2>
+          <p id="model-info" class="metadata">Loading model and data</p>
+        </div>
+      </div>
+      <form id="controls">
+        <div class="settings">
+          <label>Context length
+            <select id="context">
+              <option value="8">8 chars</option>
+              <option value="16" selected>16 chars</option>
+              <option value="24">24 chars</option>
+              <option value="32">32 chars</option>
+              <option value="48">48 chars</option>
+              <option value="64">64 chars</option>
+            </select>
+          </label>
+          <label>Epochs <input id="epochs" type="number" min="1" max="60" step="1" value="20" required></label>
+          <label>Learning rate <input id="rate" type="number" min="0.0005" max="0.03" step="0.0005" value="0.008" required></label>
+        </div>
+        <details class="advanced">
+          <summary>Architecture and optimizer</summary>
+          <div class="settings">
+            <label>Layers
+              <select id="layers"><option selected>1</option><option>2</option><option>3</option></select>
+            </label>
+            <label>Embedding width
+              <select id="width"><option>8</option><option selected>16</option><option>24</option><option>32</option></select>
+            </label>
+            <label>Attention heads
+              <select id="heads"><option>1</option><option selected>2</option><option>4</option><option>8</option></select>
+            </label>
+            <label>Feed-forward width
+              <select id="hidden"><option>12</option><option selected>24</option><option>32</option><option>48</option><option>64</option></select>
+            </label>
+            <label>Batch size
+              <select id="batch"><option selected>1</option><option>2</option><option>4</option><option>8</option></select>
+            </label>
+            <label>Training seed <input id="seed" type="number" min="0" max="4294967295" step="1" value="19" required></label>
+          </div>
+        </details>
+        <div class="buttons">
+          <button id="start" class="primary" type="submit" disabled>Start training</button>
+          <button id="stop" type="button" disabled>Stop</button>
+          <button id="sample" type="button" disabled>Load trained sample</button>
+        </div>
+      </form>
+
+      <div class="section-heading">
+        <h3>Loss by epoch</h3>
+        <span class="metadata">Nats per character</span>
+      </div>
+      <canvas id="loss-chart" role="img" aria-label="Training and validation loss by epoch"></canvas>
+      <div class="metrics" aria-label="Current metrics">
+        <div><span class="key train"></span><span>Train loss</span><strong id="train-loss">—</strong></div>
+        <div><span class="key validation"></span><span>Validation loss</span><strong id="val-loss">—</strong></div>
+        <div><span>Epoch</span><strong id="epoch">—</strong></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="probe-title">
+      <div class="panel-heading">
+        <div>
+          <h2 id="probe-title">Try a prompt</h2>
+          <p class="metadata">Predictions update as the model learns.</p>
+        </div>
+      </div>
+      <label for="prompt" class="field-label">Khmer prompt</label>
+      <textarea id="prompt" lang="km" maxlength="200" rows="2">ហាងត្រូវ</textarea>
+      <div class="prompt-tools">
+        <button type="button" data-prompt="ហាងត្រូវ" lang="km">ហាងត្រូវ</button>
+        <button type="button" data-prompt="ឃ្លាំងត្រូវ" lang="km">ឃ្លាំងត្រូវ</button>
+      </div>
+      <div class="sampling">
+        <label>Temperature <input id="temperature" type="number" min="0.15" max="2" step="0.05" value="0.8"></label>
+        <label>New characters <input id="length" type="number" min="1" max="100" step="1" value="44"></label>
+      </div>
+      <div class="preview">
+        <h3>Generated continuation</h3>
+        <p lang="km"><span id="prefix">ហាងត្រូវ</span><mark id="continuation"></mark></p>
+      </div>
+      <h3>Next-character probabilities</h3>
+      <div id="character-chart" class="character-chart" role="list" aria-label="Top eight predicted characters"></div>
+    </section>
+  </div>
+
+  <footer><span>Trained on a small synthetic Khmer inventory corpus.</span><span>Character-level Transformer</span></footer>
+</main>
+</body>
+</html>

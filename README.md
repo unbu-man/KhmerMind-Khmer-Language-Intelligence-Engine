@@ -4,6 +4,12 @@ Khmer question answering for a versioned business glossary, with a from-scratch 
 
 **Review the project** · [Demo examples and findings](reports/README.md) · [Full benchmark tables](reports/results.md) · [Tokenization math](lessons/07-tokenization-math.md) · [Tokenizer retention study](reports/tokenizer-retention.md) · [Learning path](START_HERE.md)
 
+## Browser training lab
+
+The [browser training lab source](docs/) runs a tiny character-level Transformer with live loss and next-character predictions. Set context length, epochs, and learning rate. Expand **Architecture and optimizer** to set layers, embedding width, attention heads, feed-forward width, batch size, and seed. Change temperature and generation length while trying a prompt. Start a fresh run, stop after the current epoch, or load the included trained checkpoint. The demo uses the synthetic Khmer corpus bundled alongside the page.
+
+The browser lab targets GitHub Pages using the `main` branch and `/docs` folder. Its learner and charts run inside the browser.
+
 ## Run the training demo on GitHub
 
 Open the [Khmer training demo workflow](https://github.com/unbu-man/KhmerMind-Khmer-Language-Intelligence-Engine/actions/workflows/khmer-training-demo.yml) and choose **Run workflow**. Enter orders such as `2 3 4`, a smoothing value such as `0.1`, and a Khmer prompt with spaces between tokens. Open the completed run to see its **Summary** with predictions, generated text, and perplexity. Try the validation split while changing settings. [Hands-on training lesson](lessons/08-training-demo.md)
