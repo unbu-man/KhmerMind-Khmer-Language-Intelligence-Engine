@@ -22,7 +22,12 @@ self.onmessage = async ({ data }) => {
       experiment = createExperiment(records, options.seed);
       for (let epoch = 1; epoch <= options.epochs; epoch++) {
         experiment.trainEpoch(options);
-        self.postMessage({ type: "progress", epoch, epochs: options.epochs, loss: experiment.loss() });
+        const update = { type: "progress", epoch, epochs: options.epochs, loss: experiment.loss() };
+        if (data.previewTarget) {
+          update.heldOutLoss = experiment.heldOutLoss();
+          update.preview = experiment.preview(data.previewTarget);
+        }
+        self.postMessage(update);
       }
       self.postMessage({ type: "ready", ...experiment.evaluate() });
     } else if (data.type === "training-example") {

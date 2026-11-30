@@ -6,6 +6,7 @@
   <title>KhmerMind · Everyday phrase experiment</title>
   <link rel="stylesheet" href="./training.css">
   <script type="module" src="./translation-expansion.mjs"></script>
+  <script type="module" src="./translation-live-training.mjs"></script>
   <style>
     .results-scroll { overflow-x: auto; }
     .experiment-output { margin: .25rem 0 .75rem; overflow-wrap: anywhere; }
@@ -15,6 +16,10 @@
     .parameter-guide { margin-top: 1rem; }
     .parameter-guide h3 { margin-top: 1rem; }
     .parameter-guide ul { padding-inline-start: 1.4rem; }
+    .translation-training { margin-bottom: 1.25rem; }
+    .translation-training .workspace { margin-top: 1rem; }
+    .training-chart-legend { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .training-chart-legend .key { vertical-align: middle; }
   </style>
 </head>
 <body>
@@ -22,7 +27,7 @@
   <header class="masthead">
     <div class="identity"><span class="monogram" lang="km" aria-hidden="true">ក</span> KhmerMind</div>
     <nav class="prompt-tools" aria-label="Translation labs">
-      <a href="./translation-lab.html#train">Training settings</a>
+      <a href="#live-training">Live training</a>
       <a href="./translation.html">Original translation demo</a>
     </nav>
   </header>
@@ -32,6 +37,57 @@
       <p>Compare the same GRU trained on 835 and 5,000 sentence pairs. The larger run adds generated examples for shopping, food, directions, and daily plans.</p>
     </div>
     <p id="status" class="metadata" role="status">Loading models…</p>
+  </section>
+  <section class="panel translation-training" id="live-training" aria-labelledby="live-training-title">
+    <h2 id="live-training-title">Live translation training</h2>
+    <p>This small character Transformer trains on 24 bilingual sentence pairs in your browser. The two saved GRUs are available in the comparison below.</p>
+    <form id="live-training-form">
+      <fieldset class="training-settings" disabled>
+        <legend>Train fresh weights</legend>
+        <div class="settings">
+          <label>Epochs <input name="epochs" type="number" min="1" max="60" required></label>
+          <label>Learning rate <input name="rate" type="number" min=".0001" max=".02" step="any" required></label>
+          <label>Batch size <input name="batch" type="number" min="1" max="16" required></label>
+          <label>Seed <input name="seed" type="number" min="0" max="4294967295" required></label>
+          <label>Preview direction
+            <select id="live-direction">
+              <option value="km">English → Khmer</option>
+              <option value="en">Khmer → English</option>
+            </select>
+          </label>
+        </div>
+        <div class="buttons">
+          <button type="submit" class="primary">Start training</button>
+          <button type="reset">Reset defaults</button>
+        </div>
+      </fieldset>
+    </form>
+    <p id="live-training-status" class="metadata" role="status">Loading the training lab…</p>
+    <div class="workspace">
+      <section aria-labelledby="live-loss-title">
+        <h3 id="live-loss-title">Loss by epoch</h3>
+        <div class="training-chart-legend metadata">
+          <span><span class="key train"></span>Training loss</span>
+          <span><span class="key validation"></span>Held-out loss</span>
+        </div>
+        <canvas id="live-loss-chart" role="img" aria-label="Loss chart. The latest values are also shown below."></canvas>
+        <p id="live-loss-values" class="metadata">Cross-entropy per target character, in nats.</p>
+      </section>
+      <section aria-labelledby="live-preview-title">
+        <h3 id="live-preview-title">Held-out translation preview</h3>
+        <p class="metadata">The same example is translated after each epoch.</p>
+        <dl>
+          <dt>Source</dt>
+          <dd id="live-source" class="experiment-output">—</dd>
+          <dt>Model output</dt>
+          <dd id="live-output" class="preview experiment-output">—</dd>
+          <dt>Reference</dt>
+          <dd id="live-reference" class="experiment-output">—</dd>
+        </dl>
+        <p id="live-final-scores" class="metadata"></p>
+      </section>
+    </div>
+    <p class="metadata">Held-out loss uses 12 unseen pairs. If training loss falls while held-out loss rises, the model may be overfitting.</p>
   </section>
   <div class="workspace">
     <section class="panel" aria-labelledby="translate-title">
@@ -96,7 +152,7 @@
     <h3>Change an output setting here</h3>
     <p><strong>Maximum output steps (N)</strong> limits how many tokens the model can generate, including its stop token. A token can be a character or a piece of a word. Load a generated example, set N = 8 and click Compare. Then repeat at N = 80. A small N can cut a sentence short. The saved benchmark used N = 80.</p>
     <h3>Change training settings in the browser lab</h3>
-    <p>Open <a href="./translation-lab.html#train">Train fresh weights</a> in the character translation lab. Those controls train the small Transformer in that lab.</p>
+    <p>Use <a href="#live-training">Train fresh weights</a> above. The <a href="./translation-lab.html#train">standalone lab</a> also has these four controls.</p>
     <div class="results-scroll">
       <table>
         <thead><tr><th scope="col">Setting</th><th scope="col">Lab default</th><th scope="col">What it controls</th></tr></thead>

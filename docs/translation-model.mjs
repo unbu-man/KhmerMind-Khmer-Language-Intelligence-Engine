@@ -116,6 +116,11 @@ export function createExperiment(records, seed = DEFAULTS.seed) {
 
   return {
     model, trainingPairs: training.length, testPairs: heldOut.length, translate, evaluate, loss: () => loss(train),
+    heldOutLoss: () => loss(test),
+    preview(target) {
+      const { source, reference } = test.find(row => row.target === target);
+      return { source, reference, target, ...translate(source, target) };
+    },
     trainEpoch: ({ rate, batch }) => trainEpoch(model, train.map(row => row.tokens), rate, rng, batch, firstTarget),
   };
 }
