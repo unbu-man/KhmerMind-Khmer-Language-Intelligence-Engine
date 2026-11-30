@@ -1,9 +1,12 @@
-import { createEverydayModel } from "./everyday-model.mjs";
+import { createEverydayModel, MAX_DECODING_STEPS } from "./everyday-model.mjs";
 
 const get = id => document.getElementById(id);
 const source = get("source");
 const direction = get("direction");
 const status = get("status");
+const tokenLimit = get("token-limit");
+tokenLimit.max = MAX_DECODING_STEPS;
+tokenLimit.value = MAX_DECODING_STEPS;
 
 async function read(path) {
   const response = await fetch(new URL(path, import.meta.url));
@@ -34,7 +37,7 @@ function setup(models, sections) {
     clear();
     try {
       const outcomes = Object.entries(models).map(([id, model]) => {
-        const result = model.predict(source.value, direction.value);
+        const result = model.predict(source.value, direction.value, tokenLimit.valueAsNumber);
         const output = get(id);
         output.lang = direction.value;
         output.textContent = result.text || "Empty output";
@@ -82,6 +85,7 @@ function setup(models, sections) {
     compare();
   });
   source.addEventListener("input", clear);
+  tokenLimit.addEventListener("input", clear);
   direction.addEventListener("change", () => {
     exampleIndex.composition = 0;
     exampleIndex.natural = 0;

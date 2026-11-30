@@ -1,3 +1,5 @@
+export const MAX_DECODING_STEPS = 80;
+
 const START = 1;
 const END = 2;
 const UNKNOWN = 3;
@@ -69,7 +71,10 @@ export function createEverydayModel(config, bytes) {
     return input;
   }
 
-  function predict(source, target) {
+  function predict(source, target, maxSteps = MAX_DECODING_STEPS) {
+    if (!Number.isInteger(maxSteps) || maxSteps < 1 || maxSteps > MAX_DECODING_STEPS) {
+      throw new Error("Enter a token limit between 1 and " + MAX_DECODING_STEPS + ".");
+    }
     if (!Object.hasOwn(TARGET, target)) throw new Error("Choose English or Khmer as the target.");
     const clean = source.normalize("NFC").replaceAll("\u200b", "").trim().replace(/\s+/gu, " ");
     const chars = Array.from(clean);
@@ -87,7 +92,7 @@ export function createEverydayModel(config, bytes) {
 
     let token = START;
     let text = "";
-    for (let t = 0; t < 80; t++) {
+    for (let t = 0; t < maxSteps; t++) {
       state = step("decoder", token, state);
       const logits = affine(weights["head.weight"], features(state, encoded), weights["head.bias"]);
       token = allowed[target].reduce((best, id) => logits[id] > logits[best] ? id : best);

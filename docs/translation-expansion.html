@@ -11,6 +11,10 @@
     .experiment-output { margin: .25rem 0 .75rem; overflow-wrap: anywhere; }
     .dataset-result + .dataset-result { margin-top: 1.25rem; }
     #output-details { margin-top: .75rem; }
+    .parameter-input { width: 7rem; }
+    .parameter-guide { margin-top: 1rem; }
+    .parameter-guide h3 { margin-top: 1rem; }
+    .parameter-guide ul { padding-inline-start: 1.4rem; }
   </style>
 </head>
 <body>
@@ -38,6 +42,9 @@
         <label for="source">Source text</label>
         <textarea id="source" rows="3" required></textarea>
         <p class="metadata">Up to 140 characters.</p>
+        <label for="token-limit">Maximum output steps (N)</label>
+        <input id="token-limit" class="parameter-input" type="number" min="1" step="1" required aria-describedby="token-help">
+        <p id="token-help" class="metadata">Applies to both models. <a href="#parameters">What does this change?</a></p>
         <div class="buttons">
           <button class="primary" id="predict" disabled>Compare</button>
           <button type="button" id="example" disabled>Try a generated example</button>
@@ -81,6 +88,31 @@
       <p><a href="https://github.com/unbu-man/KhmerMind-Khmer-Language-Intelligence-Engine/blob/main/reports/translation-expansion.md">See the data and feature checks</a></p>
     </section>
   </div>
+  <section class="panel parameter-guide" id="parameters" aria-labelledby="parameters-title">
+    <h2 id="parameters-title">Model parameters</h2>
+    <h3>Change an output setting here</h3>
+    <p><strong>Maximum output steps (N)</strong> limits how many tokens the model can generate, including its stop token. A token can be a character or a piece of a word. Load a generated example, set N = 8 and click Compare. Then repeat at N = 80. A small N can cut a sentence short. The saved benchmark used N = 80.</p>
+    <h3>Change training settings in the browser lab</h3>
+    <p>Open the <a href="./translation-lab.html">character translation lab</a> and find <strong>Train fresh weights</strong>. Those controls train the small Transformer in that lab.</p>
+    <div class="results-scroll">
+      <table>
+        <thead><tr><th scope="col">Setting</th><th scope="col">Lab default</th><th scope="col">What it controls</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Epochs</th><td>40</td><td>Passes through the training dataset.</td></tr>
+          <tr><th scope="row">Learning rate</th><td>0.004</td><td>How large each weight update can be.</td></tr>
+          <tr><th scope="row">Batch size</th><td>4</td><td>Number of examples used for one weight update.</td></tr>
+          <tr><th scope="row">Seed</th><td>37</td><td>Starting randomness for the initial weights and training order. Reuse it when comparing settings.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Settings for the two GRUs in this comparison</h3>
+    <p>These models load saved weights. Follow the <a href="https://github.com/unbu-man/KhmerMind-Khmer-Language-Intelligence-Engine/blob/main/reports/translation-expansion.md#reproduce">GRU training instructions</a> to retrain them.</p>
+    <ul>
+      <li><strong>Training pairs (n)</strong> is the number of bilingual pairs the model learns from. This comparison uses 835 and 5,000. In an evaluation count such as 98/100, the denominator is 100 test pairs.</li>
+      <li><strong>Embedding size (48)</strong> is the number of values used to represent a token. <strong>Hidden size (80)</strong> is the number of values in the GRU’s running state.</li>
+      <li><strong>Training settings</strong> for both GRUs include a learning rate of 0.003, batch size of 48, and seed of 37. The script accepts <code>--epochs</code>, <code>--seed</code>, and <code>--threads</code>. Threads controls how many CPU threads training can use.</li>
+    </ul>
+  </section>
 </main>
 </body>
 </html>
