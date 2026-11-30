@@ -1,0 +1,101 @@
+id,group_id,domain,features,split,en,km
+directions-01-a,directions-01,directions,landmark,test,"Go past the pharmacy, then turn left at the bridge.",ដើរហួសឱសថស្ថាន រួចបត់ឆ្វេងត្រង់ស្ពាន។
+directions-01-b,directions-01,directions,landmark,test,"Once you’ve passed the pharmacy, take a left at the bridge.",ពេលដើរផុតឱសថស្ថានហើយ សូមបត់ទៅឆ្វេងត្រង់ស្ពាន។
+directions-02-a,directions-02,directions,negation+landmark,test,"The entrance is on the east side of the library, not the west side.",ច្រកចូលនៅខាងកើតបណ្ណាល័យ មិនមែននៅខាងលិចទេ។
+directions-02-b,directions-02,directions,negation+landmark,test,"You’ll find the library entrance on the eastern side, rather than the western side.",ច្រកចូលបណ្ណាល័យស្ថិតនៅប៉ែកខាងកើត មិនមែនប៉ែកខាងលិចទេ។
+directions-03-a,directions-03,directions,quantity+landmark,test,The station is about a ten-minute walk from the market.,ពីផ្សារទៅស្ថានីយ ដើរប្រហែលដប់នាទី។
+directions-03-b,directions-03,directions,quantity+landmark,test,It takes about ten minutes on foot to get from the market to the station.,បើដើរពីផ្សារទៅស្ថានីយ ចំណាយពេលប្រហែល ១០ នាទី។
+directions-04-a,directions-04,directions,landmark,test,Is there a shortcut from the school to the river?,តើមានផ្លូវកាត់ពីសាលារៀនទៅមាត់ទន្លេទេ?
+directions-04-b,directions-04,directions,landmark,test,Can I take a shorter route to the riverside from the school?,បើចេញពីសាលារៀនទៅមាត់ទន្លេ តើមានផ្លូវណាខ្លីជាងនេះទេ?
+directions-05-a,directions-05,directions,negation+landmark,test,Don’t cross the main road until you reach the traffic lights.,កុំឆ្លងផ្លូវធំមុនដល់ភ្លើងស្តុប។
+directions-05-b,directions-05,directions,negation+landmark,test,Wait until you get to the traffic lights before crossing the main road.,ដល់ភ្លើងស្តុបសិន ចាំឆ្លងផ្លូវធំ។
+directions-06-a,directions-06,directions,landmark,test,Which road takes me behind the hospital?,តើផ្លូវណានាំទៅខាងក្រោយមន្ទីរពេទ្យ?
+directions-06-b,directions-06,directions,landmark,test,How can I get to the back of the hospital by road?,បើចង់ទៅដល់ផ្នែកខាងក្រោយមន្ទីរពេទ្យ តើត្រូវតាមផ្លូវណា?
+directions-07-a,directions-07,directions,quantity+landmark,test,The bank is two blocks beyond the post office.,ធនាគារនៅហួសការិយាល័យប្រៃសណីយ៍ពីរប្លុក។
+directions-07-b,directions-07,directions,quantity+landmark,test,Go two blocks past the post office and you’ll reach the bank.,ពីការិយាល័យប្រៃសណីយ៍ ទៅមុខពីរប្លុកទៀតនឹងដល់ធនាគារ។
+directions-08-a,directions-08,directions,location,test,I’m looking for the closest bus stop to this hotel.,ខ្ញុំកំពុងរកចំណតឡានក្រុងដែលនៅជិតសណ្ឋាគារនេះបំផុត។
+directions-08-b,directions-08,directions,location,test,Where’s the nearest bus stop from here at the hotel?,បើចេញពីសណ្ឋាគារនេះ តើចំណតឡានក្រុងណានៅជិតជាងគេ?
+directions-09-a,directions-09,directions,landmark,test,Follow the street along the park until it meets the river.,ដើរតាមផ្លូវជាប់សួនច្បាររហូតដល់មាត់ទន្លេ។
+directions-09-b,directions-09,directions,landmark,test,Stay on the road beside the park all the way to the riverside.,បន្តដើរតាមផ្លូវក្បែរសួនច្បារនោះរហូតដល់មាត់ទន្លេ។
+directions-10-a,directions-10,directions,negation+landmark,test,There’s no way through the alley next to the bookshop.,ច្រកតូចក្បែរហាងលក់សៀវភៅមិនអាចដើរឆ្លងកាត់បានទេ។
+directions-10-b,directions-10,directions,negation+landmark,test,You can’t get through the lane beside the bookshop.,ផ្លូវតូចជាប់ហាងលក់សៀវភៅនោះ ឆ្លងកាត់មិនបានទេ។
+shopping-01-a,shopping-01,shopping,quantity+price,test,Does this price cover both notebooks or just one?,តម្លៃនេះសម្រាប់សៀវភៅកត់ត្រាទាំងពីរក្បាល ឬតែមួយក្បាល?
+shopping-01-b,shopping-01,shopping,quantity+price,test,"At that price, do I get one notebook or two?",បើបង់តម្លៃនេះ ខ្ញុំបានសៀវភៅកត់ត្រាមួយក្បាល ឬពីរក្បាល?
+shopping-02-a,shopping-02,shopping,negation,test,"I wanted the blue bag, not the black one.",ខ្ញុំចង់បានកាបូបពណ៌ខៀវ មិនមែនពណ៌ខ្មៅទេ។
+shopping-02-b,shopping-02,shopping,negation,test,"It’s the blue bag I was after, rather than the black bag.",កាបូបដែលខ្ញុំចង់បានគឺពណ៌ខៀវ មិនមែនកាបូបពណ៌ខ្មៅទេ។
+shopping-03-a,shopping-03,shopping,unit+price,test,Are these oranges sold by the kilo or individually?,តើក្រូចទាំងនេះលក់តាមគីឡូ ឬលក់រាប់ផ្លែ?
+shopping-03-b,shopping-03,shopping,unit+price,test,"Do you charge by the kilo for the oranges, or per orange?",តើអ្នកគិតថ្លៃក្រូចក្នុងមួយគីឡូ ឬគិតថ្លៃតាមចំនួនផ្លែ?
+shopping-04-a,shopping-04,shopping,quantity,test,Please put three shirts in each bag.,សូមដាក់អាវបីក្នុងកាបូបនីមួយៗ។
+shopping-04-b,shopping-04,shopping,quantity,test,"Each bag should contain three shirts, please.",ក្នុងកាបូបមួយៗ សូមដាក់អាវចំនួន ៣។
+shopping-05-a,shopping-05,shopping,condition,test,Can I exchange these shoes if they don’t fit?,បើស្បែកជើងនេះពាក់មិនត្រូវ តើខ្ញុំអាចប្តូរបានទេ?
+shopping-05-b,shopping-05,shopping,condition,test,"If these shoes aren’t the right size, may I swap them?",ប្រសិនបើទំហំស្បែកជើងនេះមិនសមនឹងជើងខ្ញុំ តើអាចសុំប្តូរបានទេ?
+shopping-06-a,shopping-06,shopping,price+condition,test,Could you lower the price if I buy a whole box?,បើខ្ញុំទិញមួយប្រអប់ទាំងមូល តើអាចចុះថ្លៃឱ្យខ្ញុំបានទេ?
+shopping-06-b,shopping-06,shopping,price+condition,test,Is there a discount for taking the entire box?,បើទិញទាំងប្រអប់ តើមានបញ្ចុះតម្លៃដែរឬទេ?
+shopping-07-a,shopping-07,shopping,negation+time,test,We won’t have the smaller size back in stock before Friday.,ទំហំតូចជាងនេះនឹងមិនមានចូលស្តុកវិញមុនថ្ងៃសុក្រទេ។
+shopping-07-b,shopping-07,shopping,negation+time,test,The smaller size won’t be available again until at least Friday.,ទាល់តែដល់ថ្ងៃសុក្រ ឬក្រោយនោះ ទើបអាចមានទំហំតូចជាងនេះលក់វិញ។
+shopping-08-a,shopping-08,shopping,quantity+condition,test,"If I give you twenty dollars, how much change will I get?",បើខ្ញុំឱ្យម្ភៃដុល្លារ តើអ្នកអាប់លុយឱ្យខ្ញុំប៉ុន្មាន?
+shopping-08-b,shopping-08,shopping,quantity+condition,test,How much will you give me back if I pay you twenty dollars?,បើខ្ញុំបង់ ២០ ដុល្លារ តើបានលុយអាប់ប៉ុន្មាន?
+shopping-09-a,shopping-09,shopping,negation,test,"I’ll take the umbrella, but leave the hat.",ខ្ញុំយកឆ័ត្រ តែមិនយកមួកទេ។
+shopping-09-b,shopping-09,shopping,negation,test,I’m buying the umbrella and skipping the hat.,ខ្ញុំទិញតែឆ័ត្រ ចំណែកមួកមិនទិញទេ។
+shopping-10-a,shopping-10,shopping,quantity+sequence,test,Please wrap the two gifts separately.,សូមខ្ចប់កាដូទាំងពីរដាច់ដោយឡែកពីគ្នា។
+shopping-10-b,shopping-10,shopping,quantity+sequence,test,Could you wrap each of the two presents on its own?,ជួយវេចខ្ចប់កាដូទាំងពីរមួយម្តងៗ ដោយកុំខ្ចប់រួមគ្នាបានទេ?
+food-01-a,food-01,food,negation,test,Please leave the peanuts out of my noodles.,សូមកុំដាក់សណ្តែកដីក្នុងមីរបស់ខ្ញុំ។
+food-01-b,food-01,food,negation,test,"I’d like my noodles with no peanuts, please.",ខ្ញុំសុំមីមួយចានដោយមិនដាក់សណ្តែកដី។
+food-02-a,food-02,food,quantity+serving,test,Could we share one bowl of soup between three people?,តើពួកយើងអាចចែកស៊ុបមួយចានគ្នាបីនាក់បានទេ?
+food-02-b,food-02,food,quantity+serving,test,Is it possible for the three of us to split a single bowl of soup?,ពួកយើងទាំងបីនាក់អាចញ៉ាំស៊ុបមួយចានចែកគ្នាបានទេ?
+food-03-a,food-03,food,quantity+serving,test,Bring two glasses of water and only one spoon.,សូមយកទឹកពីរកែវ និងស្លាបព្រាតែមួយមកឱ្យខ្ញុំ។
+food-03-b,food-03,food,quantity+serving,test,"May I have two glasses of water, but just a single spoon?",សុំទឹកពីរកែវ ចំណែកស្លាបព្រាសុំតែមួយបានហើយ។
+food-04-a,food-04,food,negation+ingredient,test,Is this soup made without fish sauce?,តើស៊ុបនេះធ្វើដោយមិនដាក់ទឹកត្រីមែនទេ?
+food-04-b,food-04,food,negation+ingredient,test,Did you leave the fish sauce out of this soup?,តើអ្នកមិនបានដាក់ទឹកត្រីក្នុងស៊ុបនេះទេមែនទេ?
+food-05-a,food-05,food,service,test,Could you pack the rest so I can take it home?,សូមខ្ចប់ម្ហូបដែលនៅសល់ឱ្យខ្ញុំយកទៅផ្ទះបានទេ?
+food-05-b,food-05,food,service,test,Can I get the leftovers to go?,តើអាចជួយខ្ចប់ម្ហូបសល់ឱ្យខ្ញុំយកត្រឡប់ទៅផ្ទះបានទេ?
+food-06-a,food-06,food,condition+ingredient,test,"If the curry is too spicy, I’ll order rice porridge instead.",បើការីហឹរខ្លាំង ខ្ញុំនឹងកម្មង់បបរជំនួសវិញ។
+food-06-b,food-06,food,condition+ingredient,test,I’ll switch to rice porridge if the curry has too much heat.,ប្រសិនបើការីហឹរខ្លាំង ខ្ញុំនឹងប្តូរទៅកម្មង់បបរវិញ។
+food-07-a,food-07,food,quantity+diet,test,How many of the dishes on this menu are vegetarian?,តើក្នុងបញ្ជីម្ហូបនេះមានម្ហូបបួសប៉ុន្មានមុខ?
+food-07-b,food-07,food,quantity+diet,test,Could you tell me the number of vegetarian options on the menu?,ជួយប្រាប់ខ្ញុំបានទេថា បញ្ជីម្ហូបនេះមានជម្រើសម្ហូបបួសប៉ុន្មានមុខ?
+food-08-a,food-08,food,negation+sequence,test,We haven’t ordered dessert yet.,ពួកយើងមិនទាន់បានកម្មង់បង្អែមទេ។
+food-08-b,food-08,food,negation+sequence,test,Our dessert order hasn’t been placed yet.,រហូតមកដល់ពេលនេះ ពួកយើងនៅមិនទាន់កម្មង់បង្អែមនៅឡើយ។
+food-09-a,food-09,food,ingredient,test,What kind of meat is in the fried rice?,តើបាយឆានេះដាក់សាច់អ្វី?
+food-09-b,food-09,food,ingredient,test,Which meat do you use in this fried rice?,តើអ្នកប្រើសាច់ប្រភេទណាសម្រាប់បាយឆានេះ?
+food-10-a,food-10,food,negation+temperature,test,"I want my coffee hot, with no ice.",ខ្ញុំចង់បានកាហ្វេក្តៅ មិនដាក់ទឹកកកទេ។
+food-10-b,food-10,food,negation+temperature,test,"Make the coffee hot and skip the ice, please.",សូមធ្វើកាហ្វេក្តៅឱ្យខ្ញុំ ហើយកុំបន្ថែមទឹកកក។
+daily-01-a,daily-01,daily,negation+time,test,Dara didn’t call until after dinner.,ដារ៉ាមិនបានទូរស័ព្ទមកទេ ទាល់តែញ៉ាំអាហារពេលល្ងាចរួច។
+daily-01-b,daily-01,daily,negation+time,test,It was only after dinner that Dara called.,ទាល់តែក្រោយអាហារពេលល្ងាច ទើបដារ៉ាទូរស័ព្ទមក។
+daily-02-a,daily-02,daily,time+location,test,Let’s meet in front of the museum fifteen minutes early.,យើងជួបគ្នានៅខាងមុខសារមន្ទីរមុនម៉ោងដប់ប្រាំនាទី។
+daily-02-b,daily-02,daily,time+location,test,How about getting together in front of the museum fifteen minutes ahead of time?,ជួបគ្នានៅខាងមុខសារមន្ទីរមុនម៉ោង ១៥ នាទី បានទេ?
+daily-03-a,daily-03,daily,time+sequence,test,I have to pick up my younger sister before the shop closes.,ខ្ញុំត្រូវទៅយកប្អូនស្រីមុនពេលហាងបិទ។
+daily-03-b,daily-03,daily,time+sequence,test,"Before the store shuts, I need to collect my younger sister.",មុនហាងបិទ ខ្ញុំត្រូវទៅទទួលប្អូនស្រីខ្ញុំ។
+daily-04-a,daily-04,daily,condition+location,test,"If it rains, we’ll meet inside the café.",បើភ្លៀង ពួកយើងនឹងជួបគ្នាខាងក្នុងហាងកាហ្វេ។
+daily-04-b,daily-04,daily,condition+location,test,"In case of rain, let’s get together inside the coffee shop.",ប្រសិនបើមានភ្លៀង យើងចូលជួបគ្នាក្នុងហាងកាហ្វេ។
+daily-05-a,daily-05,daily,negation+time,test,"I can’t come on Monday, but Wednesday works for me.",ខ្ញុំមកថ្ងៃចន្ទមិនបានទេ តែថ្ងៃពុធខ្ញុំអាចមកបាន។
+daily-05-b,daily-05,daily,negation+time,test,Wednesday is fine for me. Monday isn’t.,ថ្ងៃពុធខ្ញុំទំនេរ ចំណែកថ្ងៃចន្ទខ្ញុំមកមិនបានទេ។
+daily-06-a,daily-06,daily,quantity+time,test,The meeting was pushed back by half an hour.,ការប្រជុំត្រូវបានពន្យារពេលកន្លះម៉ោង។
+daily-06-b,daily-06,daily,quantity+time,test,The meeting will start thirty minutes later than planned.,ការប្រជុំនឹងចាប់ផ្តើមយឺតជាងគម្រោង ៣០ នាទី។
+daily-07-a,daily-07,daily,request+sequence,test,Text me as soon as you get home.,ពេលដល់ផ្ទះភ្លាម សូមផ្ញើសារមកខ្ញុំ។
+daily-07-b,daily-07,daily,request+sequence,test,Send me a message the moment you arrive home.,សូមផ្ញើសារមកខ្ញុំភ្លាមៗនៅពេលអ្នកទៅដល់ផ្ទះ។
+daily-08-a,daily-08,daily,negation+condition,test,Don’t wake me unless the bus has arrived.,កុំដាស់ខ្ញុំឱ្យសោះ លុះត្រាតែឡានក្រុងមកដល់ហើយ។
+daily-08-b,daily-08,daily,negation+condition,test,Only wake me if the bus is already here.,ដាស់ខ្ញុំលុះត្រាតែឡានក្រុងមកដល់ហើយ។
+daily-09-a,daily-09,daily,quantity+time,test,I got up twice last night to check the door.,យប់មិញខ្ញុំក្រោកពីរដងដើម្បីទៅមើលទ្វារ។
+daily-09-b,daily-09,daily,quantity+time,test,Last night I got out of bed two times to check on the door.,កាលពីយប់មិញ ខ្ញុំក្រោកចេញពីគ្រែ ២ ដង ដើម្បីពិនិត្យទ្វារ។
+daily-10-a,daily-10,daily,time+sequence,test,We’ll eat first and go to the park afterward.,ពួកយើងនឹងញ៉ាំបាយសិន រួចចាំទៅសួនច្បារ។
+daily-10-b,daily-10,daily,time+sequence,test,"After we’ve eaten, we’ll head to the park.",ពេលញ៉ាំបាយរួចហើយ ពួកយើងនឹងទៅសួនច្បារ។
+travel-01-a,travel-01,travel,quantity+place,test,I need a return ticket to Kampot for next Sunday.,ខ្ញុំត្រូវការសំបុត្រទៅមកកំពតសម្រាប់ថ្ងៃអាទិត្យក្រោយ។
+travel-01-b,travel-01,travel,quantity+place,test,Can I get one round-trip ticket to Kampot for next Sunday?,តើខ្ញុំអាចទិញសំបុត្រទៅមកកំពតមួយសម្រាប់ថ្ងៃអាទិត្យក្រោយបានទេ?
+travel-02-a,travel-02,travel,place+negation,test,"This bus passes through Kampong Cham, but it doesn’t stop there.",ឡានក្រុងនេះបើកកាត់កំពង់ចាម ប៉ុន្តែមិនឈប់នៅទីនោះទេ។
+travel-02-b,travel-02,travel,place+negation,test,We’ll go through Kampong Cham on this bus without making a stop there.,ជិះឡានក្រុងនេះនឹងឆ្លងកាត់កំពង់ចាម តែឡានមិនឈប់ទីនោះទេ។
+travel-03-a,travel-03,travel,quantity+time,test,"Our flight leaves at six, so we need to check in by four.",ជើងហោះហើររបស់យើងចេញម៉ោងប្រាំមួយ ដូច្នេះយើងត្រូវចុះឈ្មោះឱ្យទាន់ម៉ោងបួន។
+travel-03-b,travel-03,travel,quantity+time,test,"Since the plane takes off at six, four o’clock is our check-in deadline.",ដោយសារយន្តហោះហោះចេញនៅម៉ោង ៦ យើងត្រូវបំពេញការចុះឈ្មោះយ៉ាងយូរត្រឹមម៉ោង ៤។
+travel-04-a,travel-04,travel,negation+place,test,"I booked a room in Battambang, not in Siem Reap.",ខ្ញុំបានកក់បន្ទប់នៅបាត់ដំបង មិនមែននៅសៀមរាបទេ។
+travel-04-b,travel-04,travel,negation+place,test,My room reservation is for Battambang rather than Siem Reap.,កន្លែងដែលខ្ញុំបានកក់បន្ទប់គឺនៅបាត់ដំបង មិនមែនសៀមរាបទេ។
+travel-05-a,travel-05,travel,quantity+time,test,How long is the wait between the two buses?,តើត្រូវរង់ចាំប៉ុន្មានរវាងឡានក្រុងទាំងពីរជើង?
+travel-05-b,travel-05,travel,quantity+time,test,"When I change buses, how much time will I have to wait?",ពេលប្តូរឡានក្រុង តើខ្ញុំត្រូវចាំយូរប៉ុនណា?
+travel-06-a,travel-06,travel,negation+unit,test,The fare doesn’t include an extra bag.,ថ្លៃសំបុត្រមិនរួមបញ្ចូលកាបូបបន្ថែមទេ។
+travel-06-b,travel-06,travel,negation+unit,test,An additional bag isn’t covered by the ticket price.,តម្លៃសំបុត្រនេះមិនគិតបញ្ចូលថ្លៃកាបូបមួយបន្ថែមទេ។
+travel-07-a,travel-07,travel,time+place,test,Is the last boat to the island still running tonight?,តើយប់នេះទូកជើងចុងក្រោយទៅកោះនៅតែចេញដែរឬទេ?
+travel-07-b,travel-07,travel,time+place,test,Will the final boat departure for the island go ahead tonight?,តើទូកចុងក្រោយទៅកោះនឹងចេញតាមធម្មតានៅយប់នេះទេ?
+travel-08-a,travel-08,travel,condition+request,test,"If we miss this train, can we use the same tickets for the next one?",បើពួកយើងខករថភ្លើងជើងនេះ តើអាចប្រើសំបុត្រដដែលសម្រាប់ជើងបន្ទាប់បានទេ?
+travel-08-b,travel-08,travel,condition+request,test,Can these tickets be used on the following train if we don’t catch this one?,ប្រសិនបើយើងឡើងរថភ្លើងនេះមិនទាន់ តើសំបុត្រទាំងនេះអាចប្រើសម្រាប់រថភ្លើងជើងក្រោយបានទេ?
+travel-09-a,travel-09,travel,quantity+unit,test,I’m traveling with two suitcases and a small backpack.,ខ្ញុំធ្វើដំណើរដោយមានវ៉ាលីពីរ និងកាបូបស្ពាយតូចមួយ។
+travel-09-b,travel-09,travel,quantity+unit,test,For this trip I’m carrying two cases plus one little backpack.,សម្រាប់ការធ្វើដំណើរនេះ ខ្ញុំយកវ៉ាលី ២ និងកាបូបស្ពាយតូច ១។
+travel-10-a,travel-10,travel,place+direction,test,Which platform do the trains from Phnom Penh arrive at?,តើរថភ្លើងមកពីភ្នំពេញចូលចតនៅចំណតលេខប៉ុន្មាន?
+travel-10-b,travel-10,travel,place+direction,test,What’s the arrival platform for trains coming in from Phnom Penh?,តើរថភ្លើងដែលមកពីភ្នំពេញចូលចតនៅចំណតលេខប៉ុន្មាននៅស្ថានីយនេះ?
