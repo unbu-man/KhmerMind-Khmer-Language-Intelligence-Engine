@@ -23,7 +23,7 @@ Both models translated the same test set, which contained no exact sentence over
 | English → Khmer | 157.8% | 115.4% | 0/47 → 0/47 |
 | Khmer → English | 157.8% | 86.9% | 0/47 → 0/47 |
 
-Mean character error averages the number of character insertions, deletions and substitutions per reference character for each sentence. Insertions can push the result above 100%. The gain measures resemblance to one reference, and the outputs still frequently lose names, key details, or whole meanings. For example, the Khmer reference for “Please wait a moment” is “សូមចាំបន្តិច ។” and the model produced “សូមមែនធ្លាក់ច្រើន។” The demo exposes held-out examples so readers can see these errors. This remains a research baseline for short inputs.
+Mean character error averages the number of character insertions, deletions and substitutions per reference character for each sentence. Insertions can push the result above 100%. The gain measures resemblance to one reference, and the outputs still frequently lose names, key details, or whole meanings. For example, for “Please wait a moment” ([witbrock](https://tatoeba.org/en/sentences/show/430067)), the Khmer reference is “សូមចាំបន្តិច ។” ([angkorsovannnaga](https://tatoeba.org/en/sentences/show/3742148)), and the model produced “សូមមែនធ្លាក់ច្រើន។” The demo exposes held-out examples so readers can see these errors. This remains a research baseline for short inputs.
 
 ## Reproduce
 
