@@ -16,7 +16,7 @@ self.onmessage = async ({ data }) => {
         const saved = await checkpoint.json();
         experiment = createExperiment(records, saved.options.seed);
         experiment.model.load(saved.weights);
-        self.postMessage({ type: "ready", savedModel: true, ...saved.results });
+        self.postMessage({ type: "ready", ...saved.results });
         return;
       }
       experiment = createExperiment(records, options.seed);

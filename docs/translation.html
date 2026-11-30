@@ -3,70 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KhmerMind · Translation lab</title>
+  <meta name="description" content="Try KhmerMind's experimental Khmer–English translator.">
+  <title>KhmerMind · Everyday translation</title>
   <link rel="stylesheet" href="./training.css">
-  <script type="module" src="./translation.mjs"></script>
+  <script type="module" src="./everyday-translation.mjs"></script>
 </head>
 <body>
 <main class="shell">
   <header class="masthead">
     <div class="identity"><span class="monogram" lang="km" aria-hidden="true">ក</span> KhmerMind</div>
-    <a href="./">Next-character training lab</a>
+    <nav class="prompt-tools" aria-label="Labs">
+      <a href="./translation-lab.html">Character translation lab</a>
+      <a href="./">Next-character lab</a>
+    </nav>
   </header>
   <section class="intro" aria-labelledby="title">
     <div>
       <h1 id="title">Khmer ↔ English</h1>
-      <p>Try a tiny Transformer trained from scratch on 24 paired business sentences. Compare its output with a reference from 12 held-out pairs.</p>
+      <p>Experimental model trained from scratch on 835 sentence pairs. It runs in your browser and often gets the meaning wrong.</p>
     </div>
+    <p id="status" class="metadata" role="status">Loading model…</p>
   </section>
-  <p id="status" class="metadata" role="status">Loading saved model…</p>
-  <div class="workspace" style="margin-block: 12px">
+  <div class="workspace">
     <section class="panel" aria-labelledby="translate-title">
       <h2 id="translate-title">Translate</h2>
       <form id="translate">
         <label for="direction">Direction</label>
         <select id="direction">
+          <option value="km">English → Khmer</option>
           <option value="en">Khmer → English</option>
-          <option value="km" selected>English → Khmer</option>
         </select>
         <label for="source">Source text</label>
-        <textarea id="source" rows="3" maxlength="180" required></textarea>
+        <textarea id="source" rows="3" required></textarea>
+        <p class="metadata">Up to 140 characters.</p>
         <div class="buttons">
           <button class="primary" id="predict" disabled>Translate</button>
-          <button type="button" id="training-example" disabled>Try a training sentence</button>
-          <button type="button" id="example" disabled>Try next held-out sentence</button>
+          <button type="button" id="example" disabled>Try held-out example</button>
         </div>
       </form>
       <h3>Model output</h3>
-      <div class="preview"><p id="output" role="status">—</p></div>
+      <div class="preview"><p id="output" aria-live="polite">—</p></div>
       <p id="output-details" class="metadata"></p>
       <div id="reference-panel" hidden>
-        <h3 id="reference-title">Reference translation</h3>
+        <h3>Tatoeba reference</h3>
         <p id="reference"></p>
+        <p id="credits" class="metadata"></p>
       </div>
     </section>
-    <section class="panel" aria-labelledby="evaluate-title">
-      <h2 id="evaluate-title">Evaluate and train</h2>
-      <p id="scores">—</p>
-      <p id="character-error"></p>
-      <p class="metadata">Lower character error means the output is closer to the reference text. Read both sentences to check meaning and fluency.</p>
-      <form id="train">
-        <fieldset class="training-settings" disabled>
-          <legend>Train fresh weights</legend>
-          <div class="settings">
-            <label>Epochs <input name="epochs" type="number" min="1" max="60" required></label>
-            <label>Learning rate <input name="rate" type="number" min=".0001" max=".02" step="any" required></label>
-            <label>Batch size <input name="batch" type="number" min="1" max="16" required></label>
-            <label>Seed <input name="seed" type="number" min="0" max="4294967295" required></label>
-          </div>
-          <div class="buttons"><button class="primary">Start training</button></div>
-        </fieldset>
-      </form>
-      <details>
-        <summary>Translation loss</summary>
-        <p><code>L = −(1/M) Σ log p(yₜ | source, target language, y₁…yₜ₋₁)</code></p>
-        <p class="metadata">M counts target characters plus the end token. Only target positions contribute to loss.</p>
-      </details>
+    <section class="panel" aria-labelledby="eval-title">
+      <h2 id="eval-title">Held-out results</h2>
+      <p class="metadata">47 unseen pairs per direction. Lower character error means fewer edits to match one reference.</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Direction</th><th scope="col">Previous error</th><th scope="col">New error</th><th scope="col">New exact matches</th></tr>
+        </thead>
+        <tbody id="scores"></tbody>
+      </table>
+      <p><a href="https://github.com/unbu-man/KhmerMind-Khmer-Language-Intelligence-Engine/blob/main/reports/everyday-translation.md">Training and evaluation details</a></p>
     </section>
   </div>
 </main>

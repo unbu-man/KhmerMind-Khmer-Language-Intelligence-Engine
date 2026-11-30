@@ -98,7 +98,7 @@ worker.addEventListener("message", ({ data }) => {
     get("character-error").textContent = `Mean character error · Khmer → English ${percent(en.meanCharacterError)} · English → Khmer ${percent(km.meanCharacterError)}`;
     status.textContent = "Model ready";
     busy(false);
-    get(data.savedModel ? "training-example" : "example").click();
+    get("example").click();
   } else if (data.type === "training-example") {
     showExample(data, "Training reference · seen during training");
     status.textContent = "Model ready";

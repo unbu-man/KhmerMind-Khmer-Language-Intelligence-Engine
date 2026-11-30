@@ -1,0 +1,229 @@
+{
+  "splits": {
+    "train": 835,
+    "validation": 52,
+    "test": 47
+  },
+  "directions": {
+    "en-km": {
+      "baseline": {
+        "exact": 0,
+        "meanCharacterError": 1.5782078133935464,
+        "total": 47
+      },
+      "model": {
+        "exact": 0,
+        "meanCharacterError": 1.1544144575183237,
+        "total": 47
+      },
+      "rows": [
+        {
+          "source": "I'm thirsty.",
+          "reference": "ខ្ញុំឃ្លានទឹក ។",
+          "credits": {
+            "km": [
+              "4568044",
+              "angkorsovannnaga"
+            ],
+            "en": [
+              "1814",
+              "CK"
+            ]
+          },
+          "baseline": {
+            "text": "Aគ្ជារបញ្តើស្ត្ម្ត្ច?",
+            "unknown": 1,
+            "ended": true
+          },
+          "model": {
+            "text": "ខ្ញុំឈ្លើយ ខ្ញុំបានប្រាប់ខ្ញុំ។",
+            "unknown": 0,
+            "ended": true
+          }
+        },
+        {
+          "source": "Day is breaking.",
+          "reference": "ថ្ងៃកំពុងរះ។",
+          "credits": {
+            "km": [
+              "11472347",
+              "Vethya"
+            ],
+            "en": [
+              "323956",
+              "Dejo"
+            ]
+          },
+          "baseline": {
+            "text": "តេះតម្តេ?",
+            "unknown": 0,
+            "ended": true
+          },
+          "model": {
+            "text": "កុំបារម្មណ៍។",
+            "unknown": 0,
+            "ended": true
+          }
+        },
+        {
+          "source": "He speaks French fluently.",
+          "reference": "គាត់និយាយបារាំងញាប់ ។",
+          "credits": {
+            "km": [
+              "4595377",
+              "angkorsovannnaga"
+            ],
+            "en": [
+              "587174",
+              "qdii"
+            ]
+          },
+          "baseline": {
+            "text": "អ្តម្រុងដលស្វី?",
+            "unknown": 1,
+            "ended": true
+          },
+          "model": {
+            "text": "គាត់និយាយថាម៉ារី ញ៉ាំបញ្ចប់ខ្ញុំនៅក្នុងការនៅណា?",
+            "unknown": 0,
+            "ended": true
+          }
+        },
+        {
+          "source": "I hope that you're not catching a cold.",
+          "reference": "ខ្ញុំសង្ឃឹមថាអ្នកមិនឈឺចុះ។",
+          "credits": {
+            "km": [
+              "11486019",
+              "Vethya"
+            ],
+            "en": [
+              "7737765",
+              "CK"
+            ]
+          },
+          "baseline": {
+            "text": "ឃ្និន័យើថិញ្ល់ប្របាប់ទេះផ្តុទំនួy pre ",
+            "unknown": 1,
+            "ended": true
+          },
+          "model": {
+            "text": "ខ្ញុំបានបញ្ចឹងខ្ញុំទៅ ទៅលេងបូរសិលមិញ។",
+            "unknown": 0,
+            "ended": true
+          }
+        }
+      ]
+    },
+    "km-en": {
+      "baseline": {
+        "exact": 0,
+        "meanCharacterError": 1.5780843578168111,
+        "total": 47
+      },
+      "model": {
+        "exact": 0,
+        "meanCharacterError": 0.8694902309250075,
+        "total": 47
+      },
+      "rows": [
+        {
+          "source": "ខ្ញុំឃ្លានទឹក ។",
+          "reference": "I'm thirsty.",
+          "credits": {
+            "km": [
+              "4568044",
+              "angkorsovannnaga"
+            ],
+            "en": [
+              "1814",
+              "CK"
+            ]
+          },
+          "baseline": {
+            "text": "Whist sts is s?",
+            "unknown": 0,
+            "ended": true
+          },
+          "model": {
+            "text": "I don't have a me.",
+            "unknown": 0,
+            "ended": true
+          }
+        },
+        {
+          "source": "ថ្ងៃកំពុងរះ។",
+          "reference": "Day is breaking.",
+          "credits": {
+            "km": [
+              "11472347",
+              "Vethya"
+            ],
+            "en": [
+              "323956",
+              "Dejo"
+            ]
+          },
+          "baseline": {
+            "text": "The tstoulut t os?",
+            "unknown": 0,
+            "ended": true
+          },
+          "model": {
+            "text": "It's not have a lot of fish fluts.",
+            "unknown": 0,
+            "ended": true
+          }
+        },
+        {
+          "source": "គាត់និយាយបារាំងញាប់ ។",
+          "reference": "He speaks French fluently.",
+          "credits": {
+            "km": [
+              "4595377",
+              "angkorsovannnaga"
+            ],
+            "en": [
+              "587174",
+              "qdii"
+            ]
+          },
+          "baseline": {
+            "text": "This s satety stous?",
+            "unknown": 0,
+            "ended": true
+          },
+          "model": {
+            "text": "He speak him.",
+            "unknown": 0,
+            "ended": true
+          }
+        },
+        {
+          "source": "ខ្ញុំសង្ឃឹមថាអ្នកមិនឈឺចុះ។",
+          "reference": "I hope that you're not catching a cold.",
+          "credits": {
+            "km": [
+              "11486019",
+              "Vethya"
+            ],
+            "en": [
+              "7737765",
+              "CK"
+            ]
+          },
+          "baseline": {
+            "text": "What dse s ooooe se the ousere t s ale?",
+            "unknown": 2,
+            "ended": true
+          },
+          "model": {
+            "text": "I have a masports.",
+            "unknown": 0,
+            "ended": true
+          }
+        }
+      ]
+    }
+  }
+}
