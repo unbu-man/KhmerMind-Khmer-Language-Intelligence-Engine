@@ -14,7 +14,9 @@ The browser lab targets GitHub Pages using the `main` branch and `/docs` folder.
 
 Open the [live translation lab](https://unbu-man.github.io/KhmerMind-Khmer-Language-Intelligence-Engine/translation.html) to try either direction, compare predictions with held-out references, or train fresh weights in the browser. The same character-level Transformer learns both directions from random weights. A target-language token selects the output language, and cross-entropy is computed on the target characters plus the end token.
 
-This first experiment uses the project's paired business sentences, with 24 pairs for training and 12 separate pairs for evaluation. The bundled 12,912-parameter model reduced mean training cross-entropy from 4.534 to 1.793 nats after 24 epochs. It achieved **0/12 exact matches in each direction**. Exact match compares with a single reference and cannot score an equivalent paraphrase. Inspect the generated sentences alongside the references to see the actual errors. Broader data and fluent-speaker review are needed before recommending it for real translation.
+The 12,912-parameter checkpoint uses 40 epochs, learning rate 0.004, batch size 4, and seed 37. The lab opens with an English → Khmer sentence the model saw during training and labels it as such. Use **Try next held-out sentence** to inspect unseen inputs in either direction.
+
+The model trains on 24 paired business sentences and evaluates on 12 other pairs. In an exploratory comparison on those same 12 pairs, mean character error changed from 81.2% to 72.9% for Khmer → English and from 81.0% to 83.8% for English → Khmer. Exact matches stayed at 0/12 in both directions. The character score counts edits to a single reference and cannot establish that a translation preserves meaning. Because these results helped select the default, a fresh evaluation set is needed to measure generalization.
 
 Reproduce the checkpoint and evaluation from the repo root with Node.js. The browser serves a copy of the dataset from the Pages directory.
 

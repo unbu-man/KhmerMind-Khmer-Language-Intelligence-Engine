@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { CharacterModel } from "../docs/model.mjs";
-import { createExperiment } from "../docs/translation-model.mjs";
+import { createExperiment, DEFAULTS } from "../docs/translation-model.mjs";
 
 test("translation loss ignores source labels but learns from source conditioning", () => {
   const model = new CharacterModel(8, 8);
@@ -36,6 +36,7 @@ test("the published checkpoint reproduces held-out predictions in both direction
   assert.equal(hosted, corpus);
   const records = corpus.trim().split("\n").map(line => JSON.parse(line));
   const saved = JSON.parse(checkpoint);
+  assert.deepEqual(saved.options, DEFAULTS);
   const experiment = createExperiment(records, saved.options.seed);
   assert.equal(experiment.trainingPairs, 24);
   assert.equal(experiment.testPairs, 12);

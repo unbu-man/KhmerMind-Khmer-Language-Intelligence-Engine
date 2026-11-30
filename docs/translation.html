@@ -27,12 +27,13 @@
         <label for="direction">Direction</label>
         <select id="direction">
           <option value="en">Khmer → English</option>
-          <option value="km">English → Khmer</option>
+          <option value="km" selected>English → Khmer</option>
         </select>
         <label for="source">Source text</label>
         <textarea id="source" rows="3" maxlength="180" required></textarea>
         <div class="buttons">
           <button class="primary" id="predict" disabled>Translate</button>
+          <button type="button" id="training-example" disabled>Try a training sentence</button>
           <button type="button" id="example" disabled>Try next held-out sentence</button>
         </div>
       </form>
@@ -40,22 +41,23 @@
       <div class="preview"><p id="output" role="status">—</p></div>
       <p id="output-details" class="metadata"></p>
       <div id="reference-panel" hidden>
-        <h3>Reference translation</h3>
+        <h3 id="reference-title">Reference translation</h3>
         <p id="reference"></p>
       </div>
     </section>
     <section class="panel" aria-labelledby="evaluate-title">
       <h2 id="evaluate-title">Evaluate and train</h2>
       <p id="scores">—</p>
-      <p class="metadata">Exact match uses one reference per sentence. Read the outputs to judge meaning and fluency.</p>
+      <p id="character-error"></p>
+      <p class="metadata">Lower character error means the output is closer to the reference text. Read both sentences to check meaning and fluency.</p>
       <form id="train">
         <fieldset class="training-settings" disabled>
           <legend>Train fresh weights</legend>
           <div class="settings">
-            <label>Epochs <input name="epochs" type="number" min="1" max="60" value="24" required></label>
-            <label>Learning rate <input name="rate" type="number" min=".0001" max=".02" step="any" value=".004" required></label>
-            <label>Batch size <input name="batch" type="number" min="1" max="16" value="4" required></label>
-            <label>Seed <input name="seed" type="number" min="0" max="4294967295" value="19" required></label>
+            <label>Epochs <input name="epochs" type="number" min="1" max="60" required></label>
+            <label>Learning rate <input name="rate" type="number" min=".0001" max=".02" step="any" required></label>
+            <label>Batch size <input name="batch" type="number" min="1" max="16" required></label>
+            <label>Seed <input name="seed" type="number" min="0" max="4294967295" required></label>
           </div>
           <div class="buttons"><button class="primary">Start training</button></div>
         </fieldset>

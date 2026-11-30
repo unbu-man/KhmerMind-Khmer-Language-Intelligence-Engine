@@ -16,7 +16,7 @@ self.onmessage = async ({ data }) => {
         const saved = await checkpoint.json();
         experiment = createExperiment(records, saved.options.seed);
         experiment.model.load(saved.weights);
-        self.postMessage({ type: "ready", ...saved.results });
+        self.postMessage({ type: "ready", savedModel: true, ...saved.results });
         return;
       }
       experiment = createExperiment(records, options.seed);
@@ -25,6 +25,12 @@ self.onmessage = async ({ data }) => {
         self.postMessage({ type: "progress", epoch, epochs: options.epochs, loss: experiment.loss() });
       }
       self.postMessage({ type: "ready", ...experiment.evaluate() });
+    } else if (data.type === "training-example") {
+      const row = records.find(pair => pair.id === "train_text_17" && pair.split === "train");
+      if (!row) throw new Error("The training example is unavailable.");
+      const source = data.target === "en" ? row.km : row.en;
+      const reference = row[data.target];
+      self.postMessage({ type: "training-example", source, reference, ...experiment.translate(source, data.target) });
     } else if (data.type === "translate") {
       self.postMessage({ type: "result", ...experiment.translate(data.source, data.target) });
     }

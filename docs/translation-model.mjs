@@ -2,11 +2,26 @@ import { CharacterModel, START, END, UNK, random, trainEpoch } from "./model.mjs
 
 const SEPARATOR = "⟨translate⟩";
 export const LANGUAGES = Object.freeze({ km: "Khmer", en: "English" });
-export const DEFAULTS = Object.freeze({ epochs: 24, rate: .004, seed: 19, batch: 4 });
+export const DEFAULTS = Object.freeze({ epochs: 40, rate: .004, seed: 37, batch: 4 });
 const ARCHITECTURE = { layers: 1, width: 24, heads: 2, hidden: 32 };
 
 function normalize(text) {
   return text.normalize("NFC").trim().replace(/\s+/gu, " ");
+}
+
+export function characterError(prediction, reference) {
+  const hypothesis = Array.from(normalize(prediction));
+  const target = Array.from(normalize(reference));
+  let previous = target.map((_, index) => index + 1);
+  previous.unshift(0);
+  for (const [i, character] of hypothesis.entries()) {
+    const next = [i + 1];
+    for (const [j, expected] of target.entries()) {
+      next.push(Math.min(next[j] + 1, previous[j + 1] + 1, previous[j] + Number(character !== expected)));
+    }
+    previous = next;
+  }
+  return previous[target.length] / target.length;
 }
 
 export function createExperiment(records, seed = DEFAULTS.seed) {
@@ -93,7 +108,8 @@ export function createExperiment(records, seed = DEFAULTS.seed) {
     });
     const scores = Object.fromEntries(Object.keys(LANGUAGES).map(target => {
       const subset = predictions.filter(row => row.target === target);
-      return [target, { exact: subset.filter(row => row.exact).length, total: subset.length }];
+      const meanCharacterError = subset.reduce((sum, row) => sum + characterError(row.text, row.reference), 0) / subset.length;
+      return [target, { exact: subset.filter(row => row.exact).length, total: subset.length, meanCharacterError }];
     }));
     return { scores, predictions };
   }
