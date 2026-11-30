@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KhmerMind · Everyday phrase experiment</title>
+  <link rel="stylesheet" href="./training.css">
+  <script type="module" src="./translation-expansion.mjs"></script>
+  <style>
+    .results-scroll { overflow-x: auto; }
+    .experiment-output { margin: .25rem 0 .75rem; overflow-wrap: anywhere; }
+    .dataset-result + .dataset-result { margin-top: 1.25rem; }
+    #output-details { margin-top: .75rem; }
+  </style>
+</head>
+<body>
+<main class="shell">
+  <header class="masthead">
+    <div class="identity"><span class="monogram" lang="km" aria-hidden="true">ក</span> KhmerMind</div>
+    <a href="./translation.html">Original translation demo</a>
+  </header>
+  <section class="intro" aria-labelledby="title">
+    <div>
+      <h1 id="title">Everyday Khmer ↔ English</h1>
+      <p>Compare the same GRU trained on 835 and 5,000 sentence pairs. The larger run adds generated examples for shopping, food, directions, and daily plans.</p>
+    </div>
+    <p id="status" class="metadata" role="status">Loading models…</p>
+  </section>
+  <div class="workspace">
+    <section class="panel" aria-labelledby="translate-title">
+      <h2 id="translate-title">Compare translations</h2>
+      <form id="translate">
+        <label for="direction">Direction</label>
+        <select id="direction">
+          <option value="km">English → Khmer</option>
+          <option value="en">Khmer → English</option>
+        </select>
+        <label for="source">Source text</label>
+        <textarea id="source" rows="3" required></textarea>
+        <p class="metadata">Up to 140 characters.</p>
+        <div class="buttons">
+          <button class="primary" id="predict" disabled>Compare</button>
+          <button type="button" id="example" disabled>Try a generated example</button>
+          <button type="button" id="natural-example" disabled>Try a Tatoeba example</button>
+        </div>
+      </form>
+      <h3>5,000 training pairs</h3>
+      <p class="preview experiment-output" id="expanded">—</p>
+      <h3>835 training pairs</h3>
+      <p class="experiment-output" id="baseline">—</p>
+      <div id="reference-panel" hidden>
+        <h3>Reference translation</h3>
+        <p class="experiment-output" id="reference"></p>
+        <p class="metadata" id="credits"></p>
+      </div>
+      <p id="output-details" class="metadata"></p>
+    </section>
+    <section class="panel" aria-labelledby="eval-title">
+      <h2 id="eval-title">Held-out evaluation</h2>
+      <div class="dataset-result">
+        <h3>100 generated combinations</h3>
+        <p class="metadata">The model saw the sentence patterns during training. The test uses new combinations of items, counts, or places.</p>
+        <div class="results-scroll">
+          <table>
+            <thead><tr><th scope="col">Direction</th><th scope="col">835 pairs</th><th scope="col">5,000 pairs</th></tr></thead>
+            <tbody id="composition"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="dataset-result">
+        <h3>47 Tatoeba pairs</h3>
+        <p class="metadata">An independent check using sentences written by people with a wider range of phrasing.</p>
+        <div class="results-scroll">
+          <table>
+            <thead><tr><th scope="col">Direction</th><th scope="col">835 pairs</th><th scope="col">5,000 pairs</th></tr></thead>
+            <tbody id="natural"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="metadata">Tables show exact matches after normalizing case, punctuation, spacing, and digits.</p>
+      <p><a href="https://github.com/unbu-man/KhmerMind-Khmer-Language-Intelligence-Engine/blob/main/reports/translation-expansion.md">See the data and feature checks</a></p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

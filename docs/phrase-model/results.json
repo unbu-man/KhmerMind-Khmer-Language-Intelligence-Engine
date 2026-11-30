@@ -1,0 +1,365 @@
+{
+  "splits": {
+    "train": 5000,
+    "validation": 132,
+    "test": 147
+  },
+  "sections": {
+    "composition": {
+      "en-km": {
+        "baseline": {
+          "exact": 0,
+          "meanCharacterError": 1.0666076930984194,
+          "total": 100,
+          "checks": {
+            "number": {
+              "passed": 0,
+              "total": 50
+            },
+            "negation": {
+              "passed": 44,
+              "total": 77
+            },
+            "place": {
+              "passed": 0,
+              "total": 50
+            }
+          }
+        },
+        "expanded": {
+          "exact": 98,
+          "meanCharacterError": 0.002341269841269841,
+          "total": 100,
+          "checks": {
+            "number": {
+              "passed": 50,
+              "total": 50
+            },
+            "negation": {
+              "passed": 77,
+              "total": 77
+            },
+            "place": {
+              "passed": 50,
+              "total": 50
+            }
+          }
+        },
+        "rows": [
+          {
+            "source": "The train station is not near the bridge.",
+            "reference": "ស្ថានីយរថភ្លើងមិននៅជិតស្ពានទេ។"
+          },
+          {
+            "source": "How do I get to the train station from the pharmacy?",
+            "reference": "តើខ្ញុំត្រូវទៅស្ថានីយរថភ្លើងពីឱសថស្ថានដោយរបៀបណា?"
+          },
+          {
+            "source": "I need 14 pencils.",
+            "reference": "ខ្ញុំត្រូវការខ្មៅដៃ ១៤។"
+          },
+          {
+            "source": "I need 3 combs.",
+            "reference": "ខ្ញុំត្រូវការសិតសក់ ៣។"
+          },
+          {
+            "source": "I'd like 4 servings of grilled fish.",
+            "reference": "ខ្ញុំសុំត្រីអាំង ៤ ចាន។"
+          },
+          {
+            "source": "I don't want 5 servings of beef soup.",
+            "reference": "ខ្ញុំមិនចង់បានស៊ុបសាច់គោ ៥ ចានទេ។"
+          },
+          {
+            "source": "I won't go to the train station tonight.",
+            "reference": "ខ្ញុំនឹងមិនទៅស្ថានីយរថភ្លើងយប់នេះទេ។"
+          },
+          {
+            "source": "Srey Mom won't go to the park this evening.",
+            "reference": "ស្រីមុំនឹងមិនទៅសួនច្បារល្ងាចនេះទេ។"
+          },
+          {
+            "source": "Is the school near the restaurant?",
+            "reference": "តើសាលារៀននៅជិតភោជនីយដ្ឋានទេ?"
+          },
+          {
+            "source": "I'd like 2 servings of salad.",
+            "reference": "ខ្ញុំសុំញាំ ២ ចាន។"
+          }
+        ]
+      },
+      "km-en": {
+        "baseline": {
+          "exact": 0,
+          "meanCharacterError": 1.2435513259943147,
+          "total": 100,
+          "checks": {
+            "number": {
+              "passed": 0,
+              "total": 50
+            },
+            "negation": {
+              "passed": 42,
+              "total": 77
+            },
+            "place": {
+              "passed": 0,
+              "total": 50
+            }
+          }
+        },
+        "expanded": {
+          "exact": 100,
+          "meanCharacterError": 0,
+          "total": 100,
+          "checks": {
+            "number": {
+              "passed": 50,
+              "total": 50
+            },
+            "negation": {
+              "passed": 77,
+              "total": 77
+            },
+            "place": {
+              "passed": 50,
+              "total": 50
+            }
+          }
+        },
+        "rows": [
+          {
+            "source": "ស្ថានីយរថភ្លើងមិននៅជិតស្ពានទេ។",
+            "reference": "The train station is not near the bridge."
+          },
+          {
+            "source": "តើខ្ញុំត្រូវទៅស្ថានីយរថភ្លើងពីឱសថស្ថានដោយរបៀបណា?",
+            "reference": "How do I get to the train station from the pharmacy?"
+          },
+          {
+            "source": "ខ្ញុំត្រូវការខ្មៅដៃ ១៤។",
+            "reference": "I need 14 pencils."
+          },
+          {
+            "source": "ខ្ញុំត្រូវការសិតសក់ ៣។",
+            "reference": "I need 3 combs."
+          },
+          {
+            "source": "ខ្ញុំសុំត្រីអាំង ៤ ចាន។",
+            "reference": "I'd like 4 servings of grilled fish."
+          },
+          {
+            "source": "ខ្ញុំមិនចង់បានស៊ុបសាច់គោ ៥ ចានទេ។",
+            "reference": "I don't want 5 servings of beef soup."
+          },
+          {
+            "source": "ខ្ញុំនឹងមិនទៅស្ថានីយរថភ្លើងយប់នេះទេ។",
+            "reference": "I won't go to the train station tonight."
+          },
+          {
+            "source": "ស្រីមុំនឹងមិនទៅសួនច្បារល្ងាចនេះទេ។",
+            "reference": "Srey Mom won't go to the park this evening."
+          }
+        ]
+      }
+    },
+    "natural": {
+      "en-km": {
+        "baseline": {
+          "exact": 0,
+          "meanCharacterError": 1.1544144575183237,
+          "total": 47,
+          "checks": {
+            "number": {
+              "passed": 0,
+              "total": 0
+            },
+            "negation": {
+              "passed": 0,
+              "total": 0
+            },
+            "place": {
+              "passed": 0,
+              "total": 0
+            }
+          }
+        },
+        "expanded": {
+          "exact": 0,
+          "meanCharacterError": 0.9292406083274944,
+          "total": 47,
+          "checks": {
+            "number": {
+              "passed": 0,
+              "total": 0
+            },
+            "negation": {
+              "passed": 0,
+              "total": 0
+            },
+            "place": {
+              "passed": 0,
+              "total": 0
+            }
+          }
+        },
+        "rows": [
+          {
+            "source": "I'm thirsty.",
+            "reference": "ខ្ញុំឃ្លានទឹក ។",
+            "credits": {
+              "km": [
+                "4568044",
+                "angkorsovannnaga"
+              ],
+              "en": [
+                "1814",
+                "CK"
+              ]
+            }
+          },
+          {
+            "source": "Day is breaking.",
+            "reference": "ថ្ងៃកំពុងរះ។",
+            "credits": {
+              "km": [
+                "11472347",
+                "Vethya"
+              ],
+              "en": [
+                "323956",
+                "Dejo"
+              ]
+            }
+          },
+          {
+            "source": "He speaks French fluently.",
+            "reference": "គាត់និយាយបារាំងញាប់ ។",
+            "credits": {
+              "km": [
+                "4595377",
+                "angkorsovannnaga"
+              ],
+              "en": [
+                "587174",
+                "qdii"
+              ]
+            }
+          },
+          {
+            "source": "I hope that you're not catching a cold.",
+            "reference": "ខ្ញុំសង្ឃឹមថាអ្នកមិនឈឺចុះ។",
+            "credits": {
+              "km": [
+                "11486019",
+                "Vethya"
+              ],
+              "en": [
+                "7737765",
+                "CK"
+              ]
+            }
+          }
+        ]
+      },
+      "km-en": {
+        "baseline": {
+          "exact": 0,
+          "meanCharacterError": 0.8694902309250075,
+          "total": 47,
+          "checks": {
+            "number": {
+              "passed": 0,
+              "total": 0
+            },
+            "negation": {
+              "passed": 0,
+              "total": 0
+            },
+            "place": {
+              "passed": 0,
+              "total": 0
+            }
+          }
+        },
+        "expanded": {
+          "exact": 0,
+          "meanCharacterError": 0.8141299564873938,
+          "total": 47,
+          "checks": {
+            "number": {
+              "passed": 0,
+              "total": 0
+            },
+            "negation": {
+              "passed": 0,
+              "total": 0
+            },
+            "place": {
+              "passed": 0,
+              "total": 0
+            }
+          }
+        },
+        "rows": [
+          {
+            "source": "ខ្ញុំឃ្លានទឹក ។",
+            "reference": "I'm thirsty.",
+            "credits": {
+              "km": [
+                "4568044",
+                "angkorsovannnaga"
+              ],
+              "en": [
+                "1814",
+                "CK"
+              ]
+            }
+          },
+          {
+            "source": "ថ្ងៃកំពុងរះ។",
+            "reference": "Day is breaking.",
+            "credits": {
+              "km": [
+                "11472347",
+                "Vethya"
+              ],
+              "en": [
+                "323956",
+                "Dejo"
+              ]
+            }
+          },
+          {
+            "source": "គាត់និយាយបារាំងញាប់ ។",
+            "reference": "He speaks French fluently.",
+            "credits": {
+              "km": [
+                "4595377",
+                "angkorsovannnaga"
+              ],
+              "en": [
+                "587174",
+                "qdii"
+              ]
+            }
+          },
+          {
+            "source": "ខ្ញុំសង្ឃឹមថាអ្នកមិនឈឺចុះ។",
+            "reference": "I hope that you're not catching a cold.",
+            "credits": {
+              "km": [
+                "11486019",
+                "Vethya"
+              ],
+              "en": [
+                "7737765",
+                "CK"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

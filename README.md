@@ -14,6 +14,8 @@ The browser lab targets GitHub Pages using the `main` branch and `/docs` folder.
 
 Try the [experimental everyday translator](https://unbu-man.github.io/KhmerMind-Khmer-Language-Intelligence-Engine/translation.html) in either direction. Its GRU encoder–decoder was trained from scratch on 835 Tatoeba pairs. On 47 fresh pairs per direction, character error improved over the original model, but exact matches remained at zero and the outputs often change the meaning. The [experiment report](reports/everyday-translation.md) records the comparison and how to reproduce it.
 
+The [5,000-pair comparison](https://unbu-man.github.io/KhmerMind-Khmer-Language-Intelligence-Engine/translation-expansion.html) adds generated everyday phrases and tests two GRU checkpoints side by side. It matched 98/100 generated combinations into Khmer and 100/100 into English, with 0/47 exact matches in either direction on naturally worded Tatoeba inputs. See the [data expansion report](reports/translation-expansion.md).
+
 ### Character translation training lab
 
 Open the [character translation lab](https://unbu-man.github.io/KhmerMind-Khmer-Language-Intelligence-Engine/translation-lab.html) to try either direction, compare predictions with held-out references, or train fresh weights in the browser. The same character-level Transformer learns both directions from random weights. A target-language token selects the output language, and cross-entropy is computed on the target characters plus the end token.
