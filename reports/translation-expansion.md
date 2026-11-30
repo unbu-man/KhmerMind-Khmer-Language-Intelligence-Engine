@@ -51,3 +51,15 @@ node scripts/evaluate_translation_expansion.mjs /tmp/khmermind-expansion/pairs.j
 ```
 
 The evaluator runs the exported 8-bit weights with the browser inference code and records every prediction before aggregation.
+
+## Browser training
+
+The [live trainer](https://unbu-man.github.io/KhmerMind-Khmer-Language-Intelligence-Engine/translation-expansion.html#live-training) uses the same 5,000 training pairs, 132 validation pairs and 147 test pairs as the expanded dataset above. It initializes a small Transformer from random weights and reuses the training-only subword vocabulary. Each epoch trains on all 5,000 pairs in both directions, measures validation loss, and translates one validation example. The final test score uses the test split. The separately displayed GRU comparison uses its existing checkpoints.
+
+The [compressed browser corpus](../docs/phrase-model/training-pairs.jsonl.gz) retains the Tatoeba sentence IDs and contributor names in each source row. The Tatoeba pairs come from the November 28, 2026 export and are attributed to their original contributors under [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/). A record’s sentence ID can be appended to `https://tatoeba.org/en/sentences/show/` to see its contributor page. Text was normalized and the generated examples were added as described above.
+
+To regenerate the browser asset after the corpus preparation step:
+
+```sh
+python scripts/package_translation_corpus.py /tmp/khmermind-expansion/pairs.jsonl docs/phrase-model/training-pairs.jsonl.gz
+```

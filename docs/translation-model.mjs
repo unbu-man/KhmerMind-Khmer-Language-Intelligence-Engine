@@ -24,10 +24,11 @@ export function characterError(prediction, reference) {
   return previous[target.length] / target.length;
 }
 
-export function createExperiment(records, seed = DEFAULTS.seed) {
+export function createExperiment(records, seed = DEFAULTS.seed, tokenizer) {
   const pairs = records.filter(row => row.kind === "text");
   const training = pairs.filter(row => row.split === "train");
   const heldOut = pairs.filter(row => row.split === "test");
+  const validation = pairs.filter(row => row.split === "validation");
   const alphabet = [START, END, UNK, SEPARATOR, ...Object.keys(LANGUAGES)];
   const seen = new Set();
   const heldOutSeen = new Set();
@@ -45,10 +46,12 @@ export function createExperiment(records, seed = DEFAULTS.seed) {
 
   const encodeChars = text => Array.from(normalize(text));
   const firstCharacter = alphabet.length;
-  alphabet.push(...[...new Set([...seen].flatMap(encodeChars))].sort());
+  alphabet.push(...(tokenizer ? tokenizer.symbols.slice(firstCharacter) : [...new Set([...seen].flatMap(encodeChars))].sort()));
   const vocabulary = new Map(alphabet.map((char, index) => [char, index]));
   const id = token => vocabulary.get(token);
-  const encode = text => encodeChars(text).map(char => id(char) ?? id(UNK));
+  const encode = text => tokenizer
+    ? tokenizer.encode(normalize(text), id(UNK))
+    : encodeChars(text).map(char => id(char) ?? id(UNK));
   const prefix = (text, target) => [id(START), id(target), ...encode(text), id(SEPARATOR)];
   const examples = rows => rows.flatMap(row => [
     { source: row.km, reference: row.en, target: "en" },
@@ -58,6 +61,7 @@ export function createExperiment(records, seed = DEFAULTS.seed) {
   }));
   const train = examples(training);
   const test = examples(heldOut);
+  const monitor = validation.length ? examples(validation) : test;
   // Fix the context from training data plus room for new input.
   const context = Math.max(192, ...train.map(({ tokens }) => tokens.length - 1));
   const model = new CharacterModel(alphabet.length, context, seed, ARCHITECTURE);
@@ -86,7 +90,7 @@ export function createExperiment(records, seed = DEFAULTS.seed) {
       tokens.push(best);
       output.push(alphabet[best]);
     }
-    return { text: output.join(""), unknown, ended };
+    return { text: tokenizer ? output.join("").trim() : output.join(""), unknown, ended };
   }
 
   function loss(examples) {
@@ -100,6 +104,8 @@ export function createExperiment(records, seed = DEFAULTS.seed) {
     }
     return total / targets;
   }
+
+  const trainingTokens = train.map(row => row.tokens);
 
   function evaluate() {
     const predictions = test.map(({ source, reference, target }) => {
@@ -116,11 +122,11 @@ export function createExperiment(records, seed = DEFAULTS.seed) {
 
   return {
     model, trainingPairs: training.length, testPairs: heldOut.length, translate, evaluate, loss: () => loss(train),
-    heldOutLoss: () => loss(test),
+    heldOutLoss: () => loss(monitor),
     preview(target) {
-      const { source, reference } = test.find(row => row.target === target);
+      const { source, reference } = (monitor.find(row => row.target === target));
       return { source, reference, target, ...translate(source, target) };
     },
-    trainEpoch: ({ rate, batch }) => trainEpoch(model, train.map(row => row.tokens), rate, rng, batch, firstTarget),
+    trainEpoch: ({ rate, batch }, onProgress) => trainEpoch(model, trainingTokens, rate, rng, batch, firstTarget, onProgress),
   };
 }

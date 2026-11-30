@@ -238,9 +238,11 @@ export class CharacterModel {
   train(windows, rate, firstTarget = () => 1) {
     for (const param of Object.values(this.params)) param.grad.fill(0);
     const targets = windows.reduce((sum, window) => sum + window.length - firstTarget(window), 0);
+    let totalLoss = 0;
     for (const window of windows) {
       const start = firstTarget(window);
-      this.loss(window, (window.length - start) / targets, start);
+      const count = window.length - start;
+      totalLoss += this.loss(window, count / targets, start) * count;
     }
     this.step++;
     const mCorrection = 1 - .9 ** this.step;
@@ -253,6 +255,7 @@ export class CharacterModel {
         values[i] -= rate * (mean[i] / mCorrection) / (Math.sqrt(variance[i] / vCorrection) + 1e-8);
       }
     }
+    return { totalLoss, targets };
   }
 
   probabilities(tokens, temperature) {
@@ -305,13 +308,26 @@ export function measure(model, windows) {
   return total / count;
 }
 
-export function trainEpoch(model, windows, rate, rng, batch = 1, firstTarget) {
+export function trainEpoch(model, windows, rate, rng, batch = 1, firstTarget, onProgress) {
   const shuffled = [...windows];
   for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1));
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
-  for (let i = 0; i < shuffled.length; i += batch) model.train(shuffled.slice(i, i + batch), rate, firstTarget);
+  let loss = 0;
+  let targets = 0;
+  let nextUpdate = 0;
+  for (let i = 0; i < shuffled.length; i += batch) {
+    const batchResult = model.train(shuffled.slice(i, i + batch), rate, firstTarget);
+    loss += batchResult.totalLoss;
+    targets += batchResult.targets;
+    const processed = Math.min(i + batch, shuffled.length);
+    if (onProgress && (processed >= nextUpdate || processed === shuffled.length)) {
+      onProgress(processed, shuffled.length);
+      nextUpdate = processed + 250;
+    }
+  }
+  return loss / targets;
 }
 
 export function probe(model, corpus, prompt, temperature, length = 44, seed = 11) {

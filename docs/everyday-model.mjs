@@ -18,6 +18,20 @@ function merge(tokens, left, right, token) {
   return output;
 }
 
+export function createSubwordTokenizer({ alphabet, merges }) {
+  const ids = new Map(alphabet.map((char, index) => [char, index + 6]));
+  const symbols = Array(6).fill("").concat(alphabet);
+  for (const [left, right] of merges) symbols.push(symbols[left] + symbols[right]);
+  function encode(chars, unknownId = UNKNOWN) {
+    let tokens = Array.from(chars, char => ids.get(char) ?? unknownId);
+    for (const [i, [left, right]] of merges.entries()) {
+      tokens = merge(tokens, left, right, alphabet.length + 6 + i);
+    }
+    return tokens;
+  }
+  return { symbols, encode };
+}
+
 function affine(weights, input, bias) {
   const output = Float32Array.from(bias);
   for (let i = 0; i < output.length; i++) {
@@ -32,15 +46,13 @@ function affine(weights, input, bias) {
 const sigmoid = x => 1 / (1 + Math.exp(-x));
 
 export function createEverydayModel(config, bytes) {
-  const { alphabet, merges, allowed, tensors, embedding, hidden } = config;
+  const { allowed, tensors, embedding, hidden } = config;
   const weights = Object.fromEntries(Object.entries(tensors).map(([name, { offset, size, scale }]) => {
     if (offset + size > bytes.byteLength) throw new Error("The model weights are incomplete.");
     const packed = new Int8Array(bytes, offset, size);
     return [name, Float32Array.from(packed, x => x * scale)];
   }));
-  const ids = new Map(alphabet.map((char, index) => [char, index + 6]));
-  const symbols = Array(6).fill("").concat(alphabet);
-  for (const [left, right] of merges) symbols.push(symbols[left] + symbols[right]);
+  const { symbols, encode } = createSubwordTokenizer(config);
   const embed = token => weights["embed.weight"].subarray(token * embedding, (token + 1) * embedding);
 
   function step(layer, token, state) {
@@ -79,9 +91,8 @@ export function createEverydayModel(config, bytes) {
     const clean = source.normalize("NFC").replaceAll("\u200b", "").trim().replace(/\s+/gu, " ");
     const chars = Array.from(clean);
     if (!chars.length || chars.length > 140) throw new Error("Enter 1–140 characters.");
-    let tokens = chars.map(char => ids.get(char) ?? UNKNOWN);
+    const tokens = encode(chars);
     const unknown = tokens.filter(token => token === UNKNOWN).length;
-    for (const [i, [left, right]] of merges.entries()) tokens = merge(tokens, left, right, alphabet.length + 6 + i);
 
     let state = new Float32Array(hidden);
     const encoded = [];

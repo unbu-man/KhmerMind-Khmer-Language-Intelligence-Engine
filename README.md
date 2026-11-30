@@ -16,20 +16,9 @@ Try the [experimental everyday translator](https://unbu-man.github.io/KhmerMind-
 
 The [5,000-pair comparison](https://unbu-man.github.io/KhmerMind-Khmer-Language-Intelligence-Engine/translation-expansion.html) adds generated everyday phrases and tests two GRU checkpoints side by side. It matched 98/100 generated combinations into Khmer and 100/100 into English, with 0/47 exact matches in either direction on naturally worded Tatoeba inputs. See the [data expansion report](reports/translation-expansion.md).
 
-### Character translation training lab
+### 5,000-pair browser training lab
 
-Open the [character translation lab](https://unbu-man.github.io/KhmerMind-Khmer-Language-Intelligence-Engine/translation-lab.html) to try either direction, compare predictions with held-out references, or train fresh weights in the browser. The same character-level Transformer learns both directions from random weights. A target-language token selects the output language, and cross-entropy is computed on the target characters plus the end token.
-
-The 12,912-parameter checkpoint uses 40 epochs, learning rate 0.004, batch size 4, and seed 37. The lab opens on a held-out sentence. Use **Try a training sentence** for a labeled comparison with a seen example.
-
-The model trains on 24 paired business sentences and evaluates on 12 other pairs. In an exploratory comparison on those same 12 pairs, mean character error changed from 81.2% to 72.9% for Khmer → English and from 81.0% to 83.8% for English → Khmer. Exact matches stayed at 0/12 in both directions. The character score counts edits to a single reference and cannot establish that a translation preserves meaning. Because these results helped select the default, a fresh evaluation set is needed to measure generalization.
-
-Reproduce the checkpoint and evaluation from the repo root with Node.js. The browser serves a copy of the dataset from the Pages directory.
-
-```bash
-node scripts/train_translation.mjs
-node --test tests/test_training_lab.mjs tests/test_translation_lab.mjs
-```
+Open [live training](https://unbu-man.github.io/KhmerMind-Khmer-Language-Intelligence-Engine/translation-expansion.html#live-training) to train a small subword Transformer from random weights on the same 5,000 pairs. Set epochs, learning rate, batch size, and seed, then follow training loss, validation loss and a held-out translation preview. Each epoch processes 10,000 directional examples. A full run can take several minutes, so start with one epoch to check the setup. [Data, credits and reproduction](reports/translation-expansion.md#browser-training)
 
 ## Run the training demo on GitHub
 

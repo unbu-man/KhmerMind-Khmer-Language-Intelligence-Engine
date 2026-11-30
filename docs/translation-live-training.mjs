@@ -7,9 +7,10 @@ const chart = get("live-loss-chart");
 const status = get("live-training-status");
 const lossValues = get("live-loss-values");
 const scores = get("live-final-scores");
+const stop = get("stop-live-training");
 const history = [];
 let epochs = DEFAULTS.epochs;
-let running = false;
+let worker;
 
 for (const [name, value] of Object.entries(DEFAULTS)) {
   form.elements.namedItem(name).defaultValue = value;
@@ -80,7 +81,7 @@ function showPreview({ source, reference, target, text, ended }) {
   output.textContent = text ? text + (ended ? "" : " …") : "Empty output";
 }
 
-const worker = new Worker("./translation-worker.mjs", { type: "module" });
+
 
 form.addEventListener("submit", event => {
   event.preventDefault();
@@ -88,41 +89,59 @@ form.addEventListener("submit", event => {
   history.length = 0;
   epochs = options.epochs;
   for (const id of ["live-source", "live-output", "live-reference"]) get(id).textContent = "—";
-  lossValues.textContent = "Cross-entropy per target character, in nats.";
+  lossValues.textContent = "Cross-entropy per target token, in nats.";
   scores.textContent = "";
   status.textContent = "Training fresh weights…";
   fields.disabled = true;
-  running = true;
+  stop.disabled = false;
   drawChart();
   worker.postMessage({ type: "train", options, previewTarget: get("live-direction").value });
 });
 
-worker.addEventListener("message", ({ data }) => {
-  if (data.type === "progress") {
-    history.push(data);
-    drawChart();
-    showPreview(data.preview);
-    status.textContent = `Epoch ${data.epoch} of ${data.epochs}`;
-    lossValues.textContent = `Training ${data.loss.toFixed(3)} · Held-out ${data.heldOutLoss.toFixed(3)} nats per target character`;
-  } else if (data.type === "ready") {
-    if (running) {
+function launchWorker() {
+  const instance = new Worker("./translation-full-worker.mjs", { type: "module" });
+  worker = instance;
+  instance.addEventListener("message", ({ data }) => {
+    if (worker !== instance) return;
+    if (data.type === "batch") {
+      status.textContent = `Epoch ${data.epoch} of ${data.epochs} · examples ${data.processed.toLocaleString()}/${data.total.toLocaleString()}`;
+    } else if (data.type === "progress") {
+      history.push(data);
+      drawChart();
+      showPreview(data.preview);
+      status.textContent = data.epoch === data.epochs
+        ? "Training complete. Evaluating test translations…"
+        : `Epoch ${data.epoch} of ${data.epochs} complete`;
+      lossValues.textContent = `Training ${data.loss.toFixed(3)} · Validation ${data.heldOutLoss.toFixed(3)} nats per target token`;
+    } else if (data.type === "ready") {
+      status.textContent = `Ready to train on ${data.count.toLocaleString()} pairs`;
+      fields.disabled = false;
+    } else if (data.type === "finished") {
       const { km, en } = data.scores;
-      scores.textContent = `Final exact matches · English → Khmer ${km.exact}/${km.total} · Khmer → English ${en.exact}/${en.total}`;
+      scores.textContent = `Test exact matches · English → Khmer ${km.exact}/${km.total} · Khmer → English ${en.exact}/${en.total}`;
       status.textContent = `Finished ${epochs} ${epochs === 1 ? "epoch" : "epochs"}`;
-    } else {
-      status.textContent = "Ready to train";
+      fields.disabled = false;
+      stop.disabled = true;
+    } else if (data.type === "error") {
+      status.textContent = data.message;
+      stop.disabled = true;
+      if (data.action === "train") fields.disabled = false;
     }
-    running = false;
-    fields.disabled = false;
-  } else if (data.type === "error") {
-    status.textContent = data.message;
-    running = false;
-    if (data.action === "train") fields.disabled = false;
-  }
+  });
+  instance.addEventListener("error", () => {
+    if (worker !== instance) return;
+    stop.disabled = true;
+    status.textContent = "The training worker stopped. Reload the page to try again.";
+  });
+  instance.postMessage({ type: "load" });
+}
+
+stop.addEventListener("click", () => {
+  stop.disabled = true;
+  status.textContent = "Run stopped. Reloading training data…";
+  worker.terminate();
+  launchWorker();
 });
-worker.addEventListener("error", () => {
-  running = false;
-  status.textContent = "The training worker stopped. Reload the page to try again.";
-});
+
 new ResizeObserver(drawChart).observe(chart);
-worker.postMessage({ type: "load" });
+launchWorker();
