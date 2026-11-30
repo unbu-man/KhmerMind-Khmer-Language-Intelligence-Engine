@@ -21,7 +21,10 @@
 <main class="shell">
   <header class="masthead">
     <div class="identity"><span class="monogram" lang="km" aria-hidden="true">ក</span> KhmerMind</div>
-    <a href="./translation.html">Original translation demo</a>
+    <nav class="prompt-tools" aria-label="Translation labs">
+      <a href="./translation-lab.html#train">Training settings</a>
+      <a href="./translation.html">Original translation demo</a>
+    </nav>
   </header>
   <section class="intro" aria-labelledby="title">
     <div>
@@ -93,7 +96,7 @@
     <h3>Change an output setting here</h3>
     <p><strong>Maximum output steps (N)</strong> limits how many tokens the model can generate, including its stop token. A token can be a character or a piece of a word. Load a generated example, set N = 8 and click Compare. Then repeat at N = 80. A small N can cut a sentence short. The saved benchmark used N = 80.</p>
     <h3>Change training settings in the browser lab</h3>
-    <p>Open the <a href="./translation-lab.html">character translation lab</a> and find <strong>Train fresh weights</strong>. Those controls train the small Transformer in that lab.</p>
+    <p>Open <a href="./translation-lab.html#train">Train fresh weights</a> in the character translation lab. Those controls train the small Transformer in that lab.</p>
     <div class="results-scroll">
       <table>
         <thead><tr><th scope="col">Setting</th><th scope="col">Lab default</th><th scope="col">What it controls</th></tr></thead>

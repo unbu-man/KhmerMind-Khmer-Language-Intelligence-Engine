@@ -9,7 +9,9 @@ const output = get("output");
 const reference = get("reference");
 const outputDetails = get("output-details");
 const train = get("train");
-for (const [name, value] of Object.entries(DEFAULTS)) train.elements.namedItem(name).value = value;
+for (const [name, value] of Object.entries(DEFAULTS)) {
+  train.elements.namedItem(name).defaultValue = value;
+}
 let predictions = [];
 let exampleIndex = 0;
 
