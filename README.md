@@ -10,6 +10,19 @@ The [live browser training lab](https://unbu-man.github.io/KhmerMind-Khmer-Langu
 
 The browser lab targets GitHub Pages using the `main` branch and `/docs` folder. Its learner and charts run inside the browser. Open **Training formulas** below the loss chart for the attention, probability, loss, optimizer, and parameter-count equations.
 
+## Khmer ↔ English translation lab
+
+Open the [live translation lab](https://unbu-man.github.io/KhmerMind-Khmer-Language-Intelligence-Engine/translation.html) to try either direction, compare predictions with held-out references, or train fresh weights in the browser. The same character-level Transformer learns both directions from random weights. A target-language token selects the output language, and cross-entropy is computed on the target characters plus the end token.
+
+This first experiment uses the project's paired business sentences, with 24 pairs for training and 12 separate pairs for evaluation. The bundled 12,912-parameter model reduced mean training cross-entropy from 4.534 to 1.793 nats after 24 epochs. It achieved **0/12 exact matches in each direction**. Exact match compares with a single reference and cannot score an equivalent paraphrase. Inspect the generated sentences alongside the references to see the actual errors. Broader data and fluent-speaker review are needed before recommending it for real translation.
+
+Reproduce the checkpoint and evaluation from the repo root with Node.js. The browser serves a copy of the dataset from the Pages directory.
+
+```bash
+node scripts/train_translation.mjs
+node --test tests/test_training_lab.mjs tests/test_translation_lab.mjs
+```
+
 ## Run the training demo on GitHub
 
 Open the [Khmer training demo workflow](https://github.com/unbu-man/KhmerMind-Khmer-Language-Intelligence-Engine/actions/workflows/khmer-training-demo.yml) and choose **Run workflow**. Enter orders such as `2 3 4`, a smoothing value such as `0.1`, and a Khmer prompt with spaces between tokens. Open the completed run to see its **Summary** with predictions, generated text, and perplexity. Try the validation split while changing settings. [Hands-on training lesson](lessons/08-training-demo.md)

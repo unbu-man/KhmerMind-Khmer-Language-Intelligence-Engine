@@ -183,22 +183,24 @@ export class CharacterModel {
     return { x, states, logits };
   }
 
-  loss(window, gradientScale = 0) {
+  loss(window, gradientScale = 0, firstTarget = 1) {
     const tokens = window.slice(0, -1);
     const length = tokens.length;
     const size = this.vocabularySize;
     const state = this.forward(tokens);
-    const grad = state.logits.slice();
+    const grad = state.logits;
+    const targetCount = window.length - firstTarget;
+    grad.fill(0, 0, (firstTarget - 1) * size);
     let loss = 0;
-    for (let t = 0; t < length; t++) {
+    for (let t = firstTarget - 1; t < length; t++) {
       const start = t * size;
       const expected = start + window[t + 1];
       softmax(grad, start, start + size);
       loss -= Math.log(Math.max(grad[expected], Number.MIN_VALUE));
       grad[expected] -= 1;
     }
-    if (gradientScale) this.backward(tokens, state, grad.map(x => gradientScale * x / length));
-    return loss / length;
+    if (gradientScale) this.backward(tokens, state, grad.map(x => gradientScale * x / targetCount));
+    return loss / targetCount;
   }
 
   backward(tokens, state, grad) {
@@ -233,10 +235,13 @@ export class CharacterModel {
     }
   }
 
-  train(windows, rate) {
+  train(windows, rate, firstTarget = () => 1) {
     for (const param of Object.values(this.params)) param.grad.fill(0);
-    const targets = windows.reduce((sum, window) => sum + window.length - 1, 0);
-    for (const window of windows) this.loss(window, (window.length - 1) / targets);
+    const targets = windows.reduce((sum, window) => sum + window.length - firstTarget(window), 0);
+    for (const window of windows) {
+      const start = firstTarget(window);
+      this.loss(window, (window.length - start) / targets, start);
+    }
     this.step++;
     const mCorrection = 1 - .9 ** this.step;
     const vCorrection = 1 - .999 ** this.step;
@@ -300,13 +305,13 @@ export function measure(model, windows) {
   return total / count;
 }
 
-export function trainEpoch(model, windows, rate, rng, batch = 1) {
+export function trainEpoch(model, windows, rate, rng, batch = 1, firstTarget) {
   const shuffled = [...windows];
   for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1));
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
-  for (let i = 0; i < shuffled.length; i += batch) model.train(shuffled.slice(i, i + batch), rate);
+  for (let i = 0; i < shuffled.length; i += batch) model.train(shuffled.slice(i, i + batch), rate, firstTarget);
 }
 
 export function probe(model, corpus, prompt, temperature, length = 44, seed = 11) {

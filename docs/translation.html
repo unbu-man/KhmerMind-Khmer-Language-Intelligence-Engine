@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KhmerMind · Translation lab</title>
+  <link rel="stylesheet" href="./training.css">
+  <script type="module" src="./translation.mjs"></script>
+</head>
+<body>
+<main class="shell">
+  <header class="masthead">
+    <div class="identity"><span class="monogram" lang="km" aria-hidden="true">ក</span> KhmerMind</div>
+    <a href="./">Next-character training lab</a>
+  </header>
+  <section class="intro" aria-labelledby="title">
+    <div>
+      <h1 id="title">Khmer ↔ English</h1>
+      <p>Try a tiny Transformer trained from scratch on 24 paired business sentences. Compare its output with a reference from 12 held-out pairs.</p>
+    </div>
+  </section>
+  <p id="status" class="metadata" role="status">Loading saved model…</p>
+  <div class="workspace" style="margin-block: 12px">
+    <section class="panel" aria-labelledby="translate-title">
+      <h2 id="translate-title">Translate</h2>
+      <form id="translate">
+        <label for="direction">Direction</label>
+        <select id="direction">
+          <option value="en">Khmer → English</option>
+          <option value="km">English → Khmer</option>
+        </select>
+        <label for="source">Source text</label>
+        <textarea id="source" rows="3" maxlength="180" required></textarea>
+        <div class="buttons">
+          <button class="primary" id="predict" disabled>Translate</button>
+          <button type="button" id="example" disabled>Try next held-out sentence</button>
+        </div>
+      </form>
+      <h3>Model output</h3>
+      <div class="preview"><p id="output" role="status">—</p></div>
+      <p id="output-details" class="metadata"></p>
+      <div id="reference-panel" hidden>
+        <h3>Reference translation</h3>
+        <p id="reference"></p>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="evaluate-title">
+      <h2 id="evaluate-title">Evaluate and train</h2>
+      <p id="scores">—</p>
+      <p class="metadata">Exact match uses one reference per sentence. Read the outputs to judge meaning and fluency.</p>
+      <form id="train">
+        <fieldset class="training-settings" disabled>
+          <legend>Train fresh weights</legend>
+          <div class="settings">
+            <label>Epochs <input name="epochs" type="number" min="1" max="60" value="24" required></label>
+            <label>Learning rate <input name="rate" type="number" min=".0001" max=".02" step="any" value=".004" required></label>
+            <label>Batch size <input name="batch" type="number" min="1" max="16" value="4" required></label>
+            <label>Seed <input name="seed" type="number" min="0" max="4294967295" value="19" required></label>
+          </div>
+          <div class="buttons"><button class="primary">Start training</button></div>
+        </fieldset>
+      </form>
+      <details>
+        <summary>Translation loss</summary>
+        <p><code>L = −(1/M) Σ log p(yₜ | source, target language, y₁…yₜ₋₁)</code></p>
+        <p class="metadata">M counts target characters plus the end token. Only target positions contribute to loss.</p>
+      </details>
+    </section>
+  </div>
+</main>
+</body>
+</html>
