@@ -31,9 +31,12 @@ self.onmessage = async ({ data }) => {
       if (!Object.hasOwn(LANGUAGES, previewTarget)) throw new Error("Choose a supported preview direction.");
       const experiment = createExperiment(records, options.seed, tokenizer);
       for (let epoch = 1; epoch <= options.epochs; epoch++) {
+        const traceFirstBatch = epoch === 1
+          ? trace => self.postMessage({ type: "batch-trace", trace })
+          : undefined;
         const loss = experiment.trainEpoch(options, (processed, total) => {
           self.postMessage({ type: "batch", epoch, epochs: options.epochs, processed, total });
-        });
+        }, traceFirstBatch);
         self.postMessage({
           type: "progress", epoch, epochs: options.epochs, loss,
           heldOutLoss: experiment.heldOutLoss(), preview: experiment.preview(previewTarget),

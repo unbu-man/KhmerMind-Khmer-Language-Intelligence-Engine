@@ -1,4 +1,5 @@
 import { DEFAULTS } from "./translation-model.mjs";
+import { resetTrainingProcess, showTrainingProcess } from "./translation-training-process.mjs";
 
 const get = id => document.getElementById(id);
 const form = get("live-training-form");
@@ -81,12 +82,11 @@ function showPreview({ source, reference, target, text, ended }) {
   output.textContent = text ? text + (ended ? "" : " …") : "Empty output";
 }
 
-
-
 form.addEventListener("submit", event => {
   event.preventDefault();
   const options = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, Number(value)]));
   history.length = 0;
+  resetTrainingProcess("Capturing the first training batch…");
   epochs = options.epochs;
   for (const id of ["live-source", "live-output", "live-reference"]) get(id).textContent = "—";
   lossValues.textContent = "Cross-entropy per target token, in nats.";
@@ -103,7 +103,9 @@ function launchWorker() {
   worker = instance;
   instance.addEventListener("message", ({ data }) => {
     if (worker !== instance) return;
-    if (data.type === "batch") {
+    if (data.type === "batch-trace") {
+      showTrainingProcess(data.trace);
+    } else if (data.type === "batch") {
       status.textContent = `Epoch ${data.epoch} of ${data.epochs} · examples ${data.processed.toLocaleString()}/${data.total.toLocaleString()}`;
     } else if (data.type === "progress") {
       history.push(data);
@@ -123,6 +125,9 @@ function launchWorker() {
       fields.disabled = false;
       stop.disabled = true;
     } else if (data.type === "error") {
+      if (data.action === "train" && get("process-replay").disabled) {
+        resetTrainingProcess("Training ended before the first batch was captured.");
+      }
       status.textContent = data.message;
       stop.disabled = true;
       if (data.action === "train") fields.disabled = false;
@@ -139,6 +144,7 @@ function launchWorker() {
 stop.addEventListener("click", () => {
   stop.disabled = true;
   status.textContent = "Run stopped. Reloading training data…";
+  if (get("process-replay").disabled) resetTrainingProcess("Run stopped before the first batch was captured.");
   worker.terminate();
   launchWorker();
 });

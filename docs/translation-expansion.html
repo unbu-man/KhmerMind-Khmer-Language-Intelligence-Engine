@@ -20,6 +20,17 @@
     .translation-training .workspace { margin-top: 1rem; }
     .training-chart-legend { display: flex; flex-wrap: wrap; gap: .75rem; }
     .training-chart-legend .key { vertical-align: middle; }
+    .training-process { margin-top: 1rem; padding: 1rem; border: 1px solid var(--rule); border-radius: 12px; }
+    .process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .4rem; padding: 0; list-style: none; }
+    .process-steps button { width: 100%; min-height: 2.7rem; }
+    @media (prefers-reduced-motion: no-preference) {
+      .process-steps button { transition: background-color .2s, color .2s, border-color .2s; }
+    }
+    .process-steps button[aria-current="step"] { background: var(--navy); color: white; border-color: var(--navy); }
+    .process-detail { background: var(--paper); padding: .75rem; border-radius: 8px; min-height: 5rem; overflow-wrap: anywhere; }
+    .process-detail p + p { margin-top: .35rem; }
+    .process-sample { margin: .65rem 0; overflow-wrap: anywhere; }
+    #process-replay { margin-top: .5rem; }
   </style>
 </head>
 <body>
@@ -65,6 +76,30 @@
     </form>
     <p class="metadata"><a href="https://github.com/unbu-man/KhmerMind-Khmer-Language-Intelligence-Engine/blob/main/reports/translation-expansion.md#browser-training">Dataset and credits</a></p>
     <p id="live-training-status" class="metadata" role="status">Loading the training lab…</p>
+    <section class="training-process" aria-labelledby="process-title">
+      <h3 id="process-title">Inside the first training batch</h3>
+      <p class="metadata">Start training to replay a real weight update at a readable speed. Select any step to inspect it.</p>
+      <ol class="process-steps" id="process-steps">
+        <li><button type="button" disabled>Tokenize</button></li>
+        <li><button type="button" disabled>Embed</button></li>
+        <li><button type="button" disabled>Self-attention</button></li>
+        <li><button type="button" disabled>Feed-forward</button></li>
+        <li><button type="button" disabled>Predict and score</button></li>
+        <li><button type="button" disabled>Backpropagate</button></li>
+        <li><button type="button" disabled>Adam update</button></li>
+      </ol>
+      <dl class="process-sample" id="process-sample" hidden>
+        <dt>Source from the first batch</dt>
+        <dd id="process-source"></dd>
+        <dt>Reference from the first batch</dt>
+        <dd id="process-reference"></dd>
+      </dl>
+      <div class="process-detail">
+        <p id="process-explanation">Waiting for training to start.</p>
+        <p id="process-value" class="metadata"></p>
+      </div>
+      <button type="button" id="process-replay" disabled>Replay first batch</button>
+    </section>
     <div class="workspace">
       <section aria-labelledby="live-loss-title">
         <h3 id="live-loss-title">Loss by epoch</h3>

@@ -127,6 +127,19 @@ export function createExperiment(records, seed = DEFAULTS.seed, tokenizer) {
       const { source, reference } = (monitor.find(row => row.target === target));
       return { source, reference, target, ...translate(source, target) };
     },
-    trainEpoch: ({ rate, batch }, onProgress) => trainEpoch(model, trainingTokens, rate, rng, batch, firstTarget, onProgress),
+    trainEpoch({ rate, batch }, onProgress, onTrace) {
+      const describeBatch = onTrace && (({ window, ...trace }) => {
+        const { source, reference, target } = train.find(row => row.tokens === window);
+        const start = firstTarget(window);
+        onTrace({
+          ...trace, source, reference, target, rate, sourceTokens: window.slice(2, start - 1).map(i => alphabet[i]),
+          targetPiece: alphabet[window[start]], prefixLength: start,
+          attention: trace.attention.map(({ token, weight }) => ({ piece: alphabet[token], weight })),
+          width: model.architecture.width, hidden: model.architecture.hidden, heads: model.architecture.heads,
+          parameters: model.parameterCount, vocabSize: model.vocabularySize,
+        });
+      });
+      return trainEpoch(model, trainingTokens, rate, rng, batch, firstTarget, onProgress, describeBatch);
+    },
   };
 }

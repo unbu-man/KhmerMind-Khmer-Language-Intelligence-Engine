@@ -183,19 +183,33 @@ export class CharacterModel {
     return { x, states, logits };
   }
 
-  loss(window, gradientScale = 0, firstTarget = 1) {
+  loss(window, gradientScale = 0, firstTarget = 1, trace) {
     const tokens = window.slice(0, -1);
     const length = tokens.length;
     const size = this.vocabularySize;
     const state = this.forward(tokens);
     const grad = state.logits;
     const targetCount = window.length - firstTarget;
+    if (trace) {
+      const { heads } = this.architecture;
+      const query = firstTarget - 1;
+      const weights = state.states[0].weights;
+      trace.attention = Array.from({ length: heads }, (_, head) => {
+        const offset = (head * length + query) * length;
+        let position = 0;
+        for (let i = 1; i <= query; i++) {
+          if (weights[offset + i] > weights[offset + position]) position = i;
+        }
+        return { token: tokens[position], weight: weights[offset + position] };
+      });
+    }
     grad.fill(0, 0, (firstTarget - 1) * size);
     let loss = 0;
     for (let t = firstTarget - 1; t < length; t++) {
       const start = t * size;
       const expected = start + window[t + 1];
       softmax(grad, start, start + size);
+      if (trace && t === firstTarget - 1) trace.targetProbability = grad[expected];
       loss -= Math.log(Math.max(grad[expected], Number.MIN_VALUE));
       grad[expected] -= 1;
     }
@@ -235,14 +249,15 @@ export class CharacterModel {
     }
   }
 
-  train(windows, rate, firstTarget = () => 1) {
+  train(windows, rate, firstTarget = () => 1, trace) {
+    const before = trace ? this.snapshot() : null;
     for (const param of Object.values(this.params)) param.grad.fill(0);
     const targets = windows.reduce((sum, window) => sum + window.length - firstTarget(window), 0);
     let totalLoss = 0;
-    for (const window of windows) {
+    for (const [index, window] of windows.entries()) {
       const start = firstTarget(window);
       const count = window.length - start;
-      totalLoss += this.loss(window, count / targets, start) * count;
+      totalLoss += this.loss(window, count / targets, start, index === 0 ? trace : undefined) * count;
     }
     this.step++;
     const mCorrection = 1 - .9 ** this.step;
@@ -254,6 +269,17 @@ export class CharacterModel {
         variance[i] = .999 * variance[i] + .001 * g * g;
         values[i] -= rate * (mean[i] / mCorrection) / (Math.sqrt(variance[i] / vCorrection) + 1e-8);
       }
+    }
+    if (trace) {
+      trace.changed = 0;
+      let squaredNorm = 0;
+      for (const [name, { values, grad }] of Object.entries(this.params)) {
+        for (let i = 0; i < values.length; i++) {
+          trace.changed += Number(values[i] !== before[name][i]);
+          squaredNorm += grad[i] ** 2;
+        }
+      }
+      trace.gradientNorm = Math.sqrt(squaredNorm);
     }
     return { totalLoss, targets };
   }
@@ -308,7 +334,7 @@ export function measure(model, windows) {
   return total / count;
 }
 
-export function trainEpoch(model, windows, rate, rng, batch = 1, firstTarget, onProgress) {
+export function trainEpoch(model, windows, rate, rng, batch = 1, firstTarget, onProgress, onTrace) {
   const shuffled = [...windows];
   for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1));
@@ -318,7 +344,10 @@ export function trainEpoch(model, windows, rate, rng, batch = 1, firstTarget, on
   let targets = 0;
   let nextUpdate = 0;
   for (let i = 0; i < shuffled.length; i += batch) {
-    const batchResult = model.train(shuffled.slice(i, i + batch), rate, firstTarget);
+    const examples = shuffled.slice(i, i + batch);
+    const trace = i === 0 && onTrace ? {} : undefined;
+    const batchResult = model.train(examples, rate, firstTarget, trace);
+    if (trace) onTrace({ ...trace, window: examples[0], batchSize: examples.length, ...batchResult });
     loss += batchResult.totalLoss;
     targets += batchResult.targets;
     const processed = Math.min(i + batch, shuffled.length);
